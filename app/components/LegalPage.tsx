@@ -5,7 +5,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import WhatshotIcon from '@mui/icons-material/Whatshot';
 
 // A section's content is a list of blocks:
-//   a string  -> one paragraph
+//   a string   -> one paragraph
 //   a string[] -> a bullet list
 export type LegalSection = {
   id: string;
@@ -70,9 +70,9 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, ot
               py: 0.75,
               mb: 3,
               borderRadius: '50px',
-              bgcolor: 'rgba(0, 180, 216, 0.1)',
+              bgcolor: 'rgba(0, 180, 216, 0.12)',
               border: '1px solid rgba(0, 180, 216, 0.35)',
-              color: 'secondary.main',
+              color: '#38BDF8',
               fontSize: '0.875rem',
               fontWeight: 600,
             }}
@@ -82,7 +82,13 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, ot
           </Box>
           <Typography
             component="h1"
-            sx={{ fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.15, mb: 2, fontSize: { xs: '2.2rem', md: '3.2rem' } }}
+            sx={{
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.15,
+              mb: 2,
+              fontSize: { xs: '2.2rem', md: '3.2rem' },
+            }}
           >
             {title}
           </Typography>
@@ -128,7 +134,10 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, ot
                       fontSize: '0.9rem',
                       lineHeight: 1.45,
                       transition: 'all 0.2s ease',
-                      '&:hover': { color: 'secondary.main', transform: 'translateX(4px)' },
+                      '&:hover': {
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#38BDF8' : '#0284C7'),
+                        transform: 'translateX(4px)',
+                      },
                     }}
                   >
                     {i + 1}. {s.title}
@@ -162,7 +171,13 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, ot
                     component="h2"
                     sx={{ fontWeight: 800, color: 'text.primary', mb: 2, letterSpacing: '-0.01em' }}
                   >
-                    <Box component="span" sx={{ color: 'secondary.main', mr: 1.25 }}>
+                    <Box
+                      component="span"
+                      sx={{
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#38BDF8' : '#0284C7'),
+                        mr: 1.25,
+                      }}
+                    >
                       {String(i + 1).padStart(2, '0')}
                     </Box>
                     {s.title}
@@ -197,7 +212,12 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, ot
                 component={Link}
                 href={otherPage.href}
                 endIcon={<ArrowForwardIcon />}
-                sx={{ fontWeight: 700, textTransform: 'none', color: 'text.primary', justifyContent: 'flex-start' }}
+                sx={{
+                  fontWeight: 700,
+                  textTransform: 'none',
+                  color: 'text.primary',
+                  justifyContent: 'flex-start',
+                }}
               >
                 {otherPage.label}
               </Button>
@@ -205,8 +225,17 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, ot
                 component={Link}
                 href="/contact"
                 variant="contained"
-                color="secondary"
-                sx={{ px: 3.5, fontWeight: 700, borderRadius: '999px', textTransform: 'none', color: 'primary.main' }}
+                sx={{
+                  px: 3.5,
+                  py: 1.1,
+                  fontWeight: 700,
+                  borderRadius: '999px',
+                  textTransform: 'none',
+                  bgcolor: '#38BDF8',
+                  color: '#0A192F',
+                  boxShadow: 'none',
+                  '&:hover': { bgcolor: '#7DD3FC' },
+                }}
               >
                 Questions? Contact us
               </Button>

@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
     id: 'information-we-collect',
     title: 'Information We Collect',
     content: [
-      'We collect only the information needed to run our website and respond to you:',
+      'We collect only the information needed to run our website, publish technical content, and respond to you:',
       [
         'Information you provide: when you use our contact form, you may give us your name, email address, phone number, the service you are interested in and your message.',
         'WhatsApp details: when you message us on WhatsApp, we receive the content of your message together with your WhatsApp number and profile name, as shared by WhatsApp.',
@@ -38,7 +38,7 @@ const sections: LegalSection[] = [
       'We use your information to:',
       [
         'Respond to your enquiries and prepare proposals or quotes.',
-        'Provide, maintain and improve our website and services.',
+        'Provide, maintain and improve our website, training guides, and services.',
         'Keep our website secure and prevent misuse.',
         'Meet legal and regulatory obligations.',
       ],
@@ -50,15 +50,15 @@ const sections: LegalSection[] = [
     title: 'WhatsApp and Third-Party Services',
     content: [
       'Our contact form prepares a message that opens in WhatsApp, where you choose whether to send it. Once sent, your message is handled by WhatsApp (Meta) under its own terms and privacy policy, which we do not control.',
-      'We may also use trusted service providers such as website hosting and analytics. They process information only to provide their services to us. Our website may link to other websites, and we are not responsible for their privacy practices.',
+      'We may also use trusted service providers such as website hosting, analytics, and advertising networks (including Google AdSense). They process information under their own terms and privacy policies. Our website may link to other websites, and we are not responsible for their privacy practices.',
     ],
   },
   {
-    id: 'cookies-and-storage',
-    title: 'Cookies and Local Storage',
+    id: 'cookies-and-advertising',
+    title: 'Cookies, Local Storage, and Advertising',
     content: [
-      'We keep tracking to a minimum. Our website uses your browser\'s local storage to remember your theme preference. If we add analytics or other non-essential cookies in the future, we will update this policy and, where required, ask for your consent.',
-      'You can clear stored data or block cookies at any time through your browser settings.',
+      'We keep tracking to a minimum. Our website uses your browser\'s local storage to remember your theme preference. In addition, third-party vendors, including Google, may use cookies or similar technologies to serve and personalise ads based on a user\'s prior visits to this website or other websites.',
+      'Google\'s use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to our site and/or other sites on the Internet. Users may opt out of personalised advertising by visiting Google Ads Settings or industry opt-out resources, and can also clear stored data or block cookies through their browser settings.',
     ],
   },
   {
@@ -108,7 +108,12 @@ const sections: LegalSection[] = [
     title: 'Contact Us',
     content: [
       'If you have questions about this Privacy Policy or how we handle your information, please contact us:',
-      [`Email: ${CONTACT.email}`, `Phone / WhatsApp: ${CONTACT.phone}`],
+      [
+        `Business: ${COMPANY.name}`,
+        'Location: Opposite Alleppey Gym, Stadium Ward, Alappuzha, Kerala - 688001, India',
+        `Email: ${CONTACT.email}`,
+        `Phone / WhatsApp: ${CONTACT.phone}`,
+      ],
     ],
   },
 ];
@@ -118,7 +123,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      intro="Your trust matters to us. Here is a clear explanation of what information we collect and how we look after it."
+      intro="Your trust matters to us. Here is a clear explanation of what information we collect, how cookies and ads work, and how we look after your data."
       updated={LEGAL_UPDATED}
       sections={sections}
       otherPage={{ label: 'Read our Terms & Conditions', href: '/terms-and-conditions' }}

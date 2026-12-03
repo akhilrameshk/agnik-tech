@@ -31,6 +31,7 @@ import TitleIcon from '@mui/icons-material/Title';
 export type BlockType = 'paragraph' | 'heading' | 'code' | 'image';
 
 export interface EditorBlock {
+  id?: string;
   type: BlockType;
   content: string;
   language: string;
@@ -79,6 +80,21 @@ const fieldSx = {
   '& .MuiSvgIcon-root': { color: '#94a3b8' },
 };
 
+let blockCounter = 0;
+function createBlock(
+  type: BlockType,
+  overrides?: Partial<Omit<EditorBlock, 'id' | 'type'>>
+): EditorBlock {
+  blockCounter += 1;
+  return {
+    id: `block-${Date.now()}-${blockCounter}`,
+    type,
+    content: overrides?.content ?? '',
+    language: overrides?.language ?? 'typescript',
+    caption: overrides?.caption ?? '',
+  };
+}
+
 interface BlogEditorFormProps {
   initialData?: Partial<BlogFormData>;
   mode: 'create' | 'edit';
@@ -94,32 +110,24 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
   const [tags, setTags] = useState(initialData?.tags || '');
   const [coverImage, setCoverImage] = useState(initialData?.coverImage || '');
   const [published, setPublished] = useState(initialData?.published ?? true);
-  const [blocks, setBlocks] = useState<EditorBlock[]>(
-    initialData?.blocks && initialData.blocks.length > 0
-      ? initialData.blocks
-      : [
-          {
-            type: 'paragraph',
-            content: '',
-            language: 'typescript',
-            caption: '',
-          },
-        ]
-  );
+  const [blocks, setBlocks] = useState<EditorBlock[]>(() => {
+    if (initialData?.blocks && initialData.blocks.length > 0) {
+      return initialData.blocks.map((b) =>
+        createBlock(b.type, {
+          content: b.content,
+          language: b.language,
+          caption: b.caption,
+        })
+      );
+    }
+    return [createBlock('paragraph')];
+  });
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const addBlock = (type: BlockType) => {
-    setBlocks((prev) => [
-      ...prev,
-      {
-        type,
-        content: '',
-        language: type === 'code' ? 'typescript' : 'typescript',
-        caption: '',
-      },
-    ]);
+    setBlocks((prev) => [...prev, createBlock(type)]);
   };
 
   const updateBlock = (index: number, patch: Partial<EditorBlock>) => {
@@ -146,6 +154,22 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const cleanTitle = title.trim();
+    const cleanExcerpt = excerpt.trim();
+    const cleanCoverImage = coverImage.trim();
+
+    if (!cleanTitle || !cleanExcerpt || !cleanCoverImage) {
+      setError('Please fill in the title, excerpt, and cover image URL.');
+      return;
+    }
+
+    const validBlocks = blocks.filter((b) => b.content.trim().length > 0);
+    if (validBlocks.length === 0) {
+      setError('Please add at least one content block with text, code, or an image URL.');
+      return;
+    }
+
     setError('');
     setSaving(true);
 
@@ -156,22 +180,29 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
           : '/api/admin/blogs';
       const method = mode === 'edit' ? 'PUT' : 'POST';
 
+      const payloadBlocks = validBlocks.map(({ type, content, language, caption }) => ({
+        type,
+        content: content.trim(),
+        language,
+        caption: caption.trim(),
+      }));
+
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title,
-          slug,
-          excerpt,
+          title: cleanTitle,
+          slug: slug.trim(),
+          excerpt: cleanExcerpt,
           category,
           tags,
-          coverImage,
+          coverImage: cleanCoverImage,
           published,
-          blocks,
+          blocks: payloadBlocks,
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data?.error || 'Failed to save blog');
         setSaving(false);
@@ -187,7 +218,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit}>
+    <Box component="form" onSubmit={handleSubmit} noValidate>
       <Box
         sx={{
           display: 'flex',
@@ -199,7 +230,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
         }}
       >
         <Box>
-          <Typography variant="h5" >
+          <Typography variant="h5" sx={{ fontWeight: 800 }}>
             {mode === 'create' ? 'Create New Tech Blog' : 'Edit Tech Blog'}
           </Typography>
           <Typography variant="body2" sx={{ color: '#94a3b8' }}>
@@ -207,7 +238,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
           </Typography>
         </Box>
 
-        <Stack direction="row" spacing={2} >
+        <Stack direction="row" spacing={2} useFlexGap sx={{ alignItems: 'center' }}>
           <FormControlLabel
             control={
               <Switch
@@ -226,6 +257,8 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
               bgcolor: '#f97316',
               color: '#070d19',
               fontWeight: 700,
+              textTransform: 'none',
+              borderRadius: 2,
               px: 3,
               '&:hover': { bgcolor: '#ea580c' },
             }}
@@ -236,7 +269,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
       </Box>
 
       {error && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
           {error}
         </Alert>
       )}
@@ -252,20 +285,23 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
         }}
       >
         <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, p: 3 }}>
-          <Typography variant="subtitle1"  sx={{ color: '#f97316' }}>
-            Blog Details & SEO
+          <Typography variant="subtitle1" sx={{ color: '#f97316', fontWeight: 700 }}>
+            Blog Details &amp; SEO
           </Typography>
 
           <TextField
             label="Blog Title"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (error) setError('');
+            }}
             required
             fullWidth
             sx={fieldSx}
           />
 
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} useFlexGap>
             <TextField
               label="Custom Slug (optional)"
               placeholder="e.g. nextjs-app-router-guide"
@@ -295,7 +331,10 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
           <TextField
             label="Short Excerpt / Summary"
             value={excerpt}
-            onChange={(e) => setExcerpt(e.target.value)}
+            onChange={(e) => {
+              setExcerpt(e.target.value);
+              if (error) setError('');
+            }}
             multiline
             rows={2}
             required
@@ -303,12 +342,15 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
             sx={fieldSx}
           />
 
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} useFlexGap>
             <TextField
               label="Cover Image URL"
               placeholder="https://..."
               value={coverImage}
-              onChange={(e) => setCoverImage(e.target.value)}
+              onChange={(e) => {
+                setCoverImage(e.target.value);
+                if (error) setError('');
+              }}
               required
               fullWidth
               sx={fieldSx}
@@ -346,17 +388,17 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
               mb: 3,
             }}
           >
-            <Typography variant="subtitle1"  sx={{ color: '#f97316' }}>
+            <Typography variant="subtitle1" sx={{ color: '#f97316', fontWeight: 700 }}>
               Content Blocks ({blocks.length})
             </Typography>
 
-            <Stack direction="row" spacing={1} >
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
               <Button
                 type="button"
                 size="small"
                 startIcon={<TitleIcon />}
                 onClick={() => addBlock('heading')}
-                sx={{ color: '#e2e8f0', borderColor: 'rgba(255,255,255,0.2)' }}
+                sx={{ color: '#e2e8f0', borderColor: 'rgba(255,255,255,0.2)', textTransform: 'none' }}
                 variant="outlined"
               >
                 Heading
@@ -366,7 +408,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                 size="small"
                 startIcon={<NotesIcon />}
                 onClick={() => addBlock('paragraph')}
-                sx={{ color: '#e2e8f0', borderColor: 'rgba(255,255,255,0.2)' }}
+                sx={{ color: '#e2e8f0', borderColor: 'rgba(255,255,255,0.2)', textTransform: 'none' }}
                 variant="outlined"
               >
                 Paragraph
@@ -376,7 +418,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                 size="small"
                 startIcon={<CodeIcon />}
                 onClick={() => addBlock('code')}
-                sx={{ color: '#f97316', borderColor: 'rgba(249,115,22,0.5)' }}
+                sx={{ color: '#f97316', borderColor: 'rgba(249,115,22,0.5)', textTransform: 'none' }}
                 variant="outlined"
               >
                 Code Block
@@ -386,7 +428,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                 size="small"
                 startIcon={<ImageIcon />}
                 onClick={() => addBlock('image')}
-                sx={{ color: '#e2e8f0', borderColor: 'rgba(255,255,255,0.2)' }}
+                sx={{ color: '#e2e8f0', borderColor: 'rgba(255,255,255,0.2)', textTransform: 'none' }}
                 variant="outlined"
               >
                 Image
@@ -394,10 +436,10 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
             </Stack>
           </Box>
 
-          <Stack spacing={2.5}>
+          <Stack spacing={2.5} useFlexGap>
             {blocks.map((block, index) => (
               <Box
-                key={index}
+                key={block.id ?? index}
                 sx={{
                   p: 2.5,
                   borderRadius: 2.5,
@@ -428,7 +470,9 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
 
                   <Box>
                     <IconButton
+                      type="button"
                       size="small"
+                      aria-label="Move block up"
                       onClick={() => moveBlock(index, -1)}
                       disabled={index === 0}
                       sx={{ color: '#94a3b8' }}
@@ -436,7 +480,9 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                       <ArrowUpwardIcon fontSize="small" />
                     </IconButton>
                     <IconButton
+                      type="button"
                       size="small"
+                      aria-label="Move block down"
                       onClick={() => moveBlock(index, 1)}
                       disabled={index === blocks.length - 1}
                       sx={{ color: '#94a3b8' }}
@@ -444,7 +490,9 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                       <ArrowDownwardIcon fontSize="small" />
                     </IconButton>
                     <IconButton
+                      type="button"
                       size="small"
+                      aria-label="Remove block"
                       onClick={() => removeBlock(index)}
                       sx={{ color: '#ef4444' }}
                     >
@@ -454,7 +502,7 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                 </Box>
 
                 {block.type === 'code' && (
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 2 }}>
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} useFlexGap sx={{ mb: 2 }}>
                     <FormControl size="small" sx={{ minWidth: 180, ...fieldSx }}>
                       <InputLabel>Language</InputLabel>
                       <Select
@@ -504,7 +552,10 @@ export default function BlogEditorForm({ initialData, mode }: BlogEditorFormProp
                       : 'Paragraph Text'
                   }
                   value={block.content}
-                  onChange={(e) => updateBlock(index, { content: e.target.value })}
+                  onChange={(e) => {
+                    updateBlock(index, { content: e.target.value });
+                    if (error) setError('');
+                  }}
                   multiline
                   rows={block.type === 'code' ? 7 : block.type === 'paragraph' ? 4 : 1}
                   required

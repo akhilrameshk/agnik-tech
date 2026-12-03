@@ -5,7 +5,7 @@ import { COMPANY, CONTACT, LEGAL_UPDATED } from '../siteConfig';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Terms & Conditions',
-  description: `The terms that apply when you use the ${COMPANY.name} website and contact us about our services.`,
+  description: `The terms that apply when you use the ${COMPANY.name} website, read our technical guides, or contact us about our services.`,
   path: '/terms-and-conditions',
 });
 
@@ -18,11 +18,11 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    id: 'our-services',
-    title: 'About Our Services',
+    id: 'our-services-and-guides',
+    title: 'Services and Educational Guides',
     content: [
-      'This website provides information about our software and web engineering services. The details shown here are for general information and may change without notice.',
-      'Any actual work we do for you is governed by a separate written proposal or agreement.',
+      `This website provides information about ${COMPANY.name}'s software and web engineering services alongside full-stack development training notes, tutorials, and technical articles. All content is provided for general and educational purposes and may be updated without prior notice.`,
+      'Any client development work we undertake is governed by a separate written proposal or agreement, and code examples or guides should be reviewed and tested before use in production.',
     ],
   },
   {
@@ -57,7 +57,7 @@ const sections: LegalSection[] = [
     id: 'intellectual-property',
     title: 'Intellectual Property',
     content: [
-      `The content, design, logo and branding of this website belong to ${COMPANY.name} or its licensors and are protected by applicable intellectual property laws. You may not copy, modify or distribute them without our permission.`,
+      `The content, design, logo, training materials, and branding of this website belong to ${COMPANY.name} or its licensors and are protected by applicable intellectual property laws. You may not copy, modify or distribute them without our permission.`,
       'Ownership of work created for a client is governed by the agreement for that project.',
     ],
   },
@@ -65,14 +65,14 @@ const sections: LegalSection[] = [
     id: 'third-party-links',
     title: 'Third-Party Links and Services',
     content: [
-      'The website may link to or rely on third-party services such as WhatsApp. We do not control these services and are not responsible for their content, availability or practices.',
+      'The website may link to or rely on third-party services such as WhatsApp, social platforms, or external reference sites. We do not control these services and are not responsible for their content, availability or practices.',
     ],
   },
   {
     id: 'disclaimer',
     title: 'Disclaimer',
     content: [
-      'The website and its content are provided "as is" and "as available". We try to keep the information accurate and the site running smoothly, but we do not guarantee that it will always be error-free, secure or uninterrupted. Projects shown on the website are examples of our work and do not promise a particular result for your project.',
+      'The website, its tutorials, and its content are provided "as is" and "as available". We try to keep the information accurate and the site running smoothly, but we do not guarantee that it will always be error-free, secure or uninterrupted. Projects shown on the website are examples of our work and do not promise a particular result for your project.',
     ],
   },
   {
@@ -101,7 +101,12 @@ const sections: LegalSection[] = [
     title: 'Contact Us',
     content: [
       'If you have questions about these Terms, please contact us:',
-      [`Email: ${CONTACT.email}`, `Phone / WhatsApp: ${CONTACT.phone}`],
+      [
+        `Business: ${COMPANY.name}`,
+        'Location: Opposite Alleppey Gym, Stadium Ward, Alappuzha, Kerala - 688001, India',
+        `Email: ${CONTACT.email}`,
+        `Phone / WhatsApp: ${CONTACT.phone}`,
+      ],
     ],
   },
 ];
@@ -111,7 +116,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms & Conditions"
-      intro="Simple, fair terms for using our website and getting in touch about our services."
+      intro="Simple, fair terms for using our website, exploring our guides, and getting in touch with us."
       updated={LEGAL_UPDATED}
       sections={sections}
       otherPage={{ label: 'Read our Privacy Policy', href: '/privacy-policy' }}

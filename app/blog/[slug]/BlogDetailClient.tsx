@@ -48,7 +48,6 @@ export interface BlogAdSlots {
   top?: string;
   mid?: string;
   bottom?: string;
-  footerAd?: string;
 }
 
 const SAMPLE_POST: PublicBlogPost = {
@@ -101,6 +100,17 @@ const SAMPLE_POST: PublicBlogPost = {
     },
   ],
 };
+
+function formatPostDate(dateStr: string): string {
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return '';
+  return parsed.toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
+}
 
 function ScrollRevealBox({
   children,
@@ -263,7 +273,20 @@ function AdSlotBanner({
 
   if (clientId && adSlot) {
     return (
-      <Box sx={{ my: 3, textAlign: 'center', overflow: 'hidden' }}>
+      <Box sx={{ my: 3.5, textAlign: 'center', overflow: 'hidden' }}>
+        <Typography
+          variant="caption"
+          sx={{
+            display: 'block',
+            mb: 0.75,
+            color: '#64748b',
+            letterSpacing: 1,
+            textTransform: 'uppercase',
+            fontSize: '0.65rem',
+          }}
+        >
+          {label}
+        </Typography>
         <ins
           className="adsbygoogle"
           style={{ display: 'block' }}
@@ -319,10 +342,12 @@ function CodeSnippetBlock({
   code,
   language,
   caption,
+  onCopy,
 }: {
   code: string;
   language?: string;
   caption?: string;
+  onCopy?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -330,6 +355,7 @@ function CodeSnippetBlock({
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
+      onCopy?.();
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
@@ -441,6 +467,11 @@ export default function BlogDetailClient({
     return Math.max(1, Math.ceil(words / 200));
   }, [blocks]);
 
+  const formattedDate = useMemo(
+    () => (post?.createdAt ? formatPostDate(post.createdAt) : ''),
+    [post?.createdAt]
+  );
+
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -460,7 +491,7 @@ export default function BlogDetailClient({
     return null;
   }
 
-  const midIndex = blocks.length > 1 ? Math.floor(blocks.length / 2) - 1 : -1;
+  const midIndex = blocks.length > 2 ? Math.floor(blocks.length / 2) - 1 : -1;
   let headingCounter = 0;
 
   const scrollByStep = (direction: 'up' | 'down') => {
@@ -576,13 +607,9 @@ export default function BlogDetailClient({
               fontWeight: 700,
             }}
           />
-          {post.createdAt && (
+          {formattedDate && (
             <Typography variant="caption" sx={{ color: '#94a3b8' }}>
-              {new Date(post.createdAt).toLocaleDateString('en-IN', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-              })}
+              {formattedDate}
             </Typography>
           )}
           <Box
@@ -599,6 +626,7 @@ export default function BlogDetailClient({
         {/* Title & Excerpt */}
         <Typography
           variant="h3"
+          component="h1"
           sx={{
             mb: 2,
             lineHeight: 1.18,
@@ -721,6 +749,7 @@ export default function BlogDetailClient({
 
                     <Typography
                       variant="h5"
+                      component="h2"
                       sx={{
                         color: '#f8fafc',
                         fontWeight: 800,
@@ -753,6 +782,7 @@ export default function BlogDetailClient({
                       code={block.content}
                       language={block.language}
                       caption={block.caption}
+                      onCopy={() => setCopiedText(true)}
                     />
                   </Box>
                 </ScrollRevealBox>
@@ -808,7 +838,7 @@ export default function BlogDetailClient({
           })}
         </Box>
 
-        {/* Floating Quick Scroll / Read % Widget (Shifted up & left so FloatingMenu never overlaps) */}
+        {/* Floating Quick Scroll / Read % Widget */}
         <Box
           sx={{
             display: { xs: 'none', md: 'flex' },
@@ -935,7 +965,7 @@ export default function BlogDetailClient({
           }}
         >
           <Chip
-            label="Agnik Tech"
+            label="Agnik Tech Solutions"
             size="small"
             sx={{
               mb: 1.5,
@@ -951,8 +981,8 @@ export default function BlogDetailClient({
             variant="body2"
             sx={{ color: '#cbd5e1', lineHeight: 1.75, mb: 3, maxWidth: 600, mx: 'auto' }}
           >
-            Partner with Agnik Tech for dependable full-stack engineering, React/Next.js performance,
-            and scalable architecture.
+            Partner with Agnik Tech Solutions for dependable full-stack engineering, React/Next.js
+            performance, and scalable architecture.
           </Typography>
           <Box
             sx={{
@@ -1001,12 +1031,9 @@ export default function BlogDetailClient({
           </Box>
         </Box>
 
-        {/* Ad 4: Footer Ad */}
-        <AdSlotBanner adSlot={adSlots?.footerAd} label="Footer Ad" />
-
         <Snackbar open={copiedText} autoHideDuration={2000} onClose={() => setCopiedText(false)}>
           <Alert severity="success" variant="filled">
-            Section copied to clipboard!
+            Copied to clipboard!
           </Alert>
         </Snackbar>
       </Container>

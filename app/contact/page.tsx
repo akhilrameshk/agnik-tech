@@ -12,18 +12,17 @@ import {
   MenuItem,
   Alert,
   Link as MuiLink,
+  Divider,
 } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
 import WhatshotIcon from '@mui/icons-material/Whatshot';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
-import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
-import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import GoogleIcon from '@mui/icons-material/Google';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 
 const CONTACT = {
   email: 'info@agniktech.com',
@@ -115,12 +114,12 @@ export default function ContactPage() {
   };
 
   const socialIcons = [
-    { title: 'WhatsApp', href: `https://wa.me/${CONTACT.whatsapp}`, icon: <WhatsAppIcon sx={{ fontSize: 32 }} />, color: '#25D366' },
-    { title: 'Facebook', href: SOCIAL_LINKS.facebook, icon: <FacebookIcon sx={{ fontSize: 32 }} />, color: '#1877F2' },
-    { title: 'Instagram', href: SOCIAL_LINKS.instagram, icon: <InstagramIcon sx={{ fontSize: 32 }} />, color: '#E4405F' },
-    { title: 'Google Business', href: SOCIAL_LINKS.google, icon: <GoogleIcon sx={{ fontSize: 32 }} />, color: '#EA4335' },
-    { title: 'Email Us', href: `mailto:${CONTACT.email}`, icon: <EmailOutlinedIcon sx={{ fontSize: 32 }} />, color: '#00B4D8' },
-    { title: 'Call Us', href: `tel:${CONTACT.phone.replace(/\s/g, '')}`, icon: <PhoneOutlinedIcon sx={{ fontSize: 32 }} />, color: '#F77F00' },
+    { title: 'WhatsApp', href: `https://wa.me/${CONTACT.whatsapp}`, icon: <WhatsAppIcon sx={{ fontSize: 30 }} />, color: '#25D366' },
+    { title: 'Facebook', href: SOCIAL_LINKS.facebook, icon: <FacebookIcon sx={{ fontSize: 30 }} />, color: '#1877F2' },
+    { title: 'Instagram', href: SOCIAL_LINKS.instagram, icon: <InstagramIcon sx={{ fontSize: 30 }} />, color: '#E4405F' },
+    { title: 'Google Business', href: SOCIAL_LINKS.google, icon: <GoogleIcon sx={{ fontSize: 30 }} />, color: '#EA4335' },
+    { title: 'Email Us', href: `mailto:${CONTACT.email}`, icon: <EmailOutlinedIcon sx={{ fontSize: 30 }} />, color: '#00B4D8' },
+    { title: 'Call Us', href: `tel:${CONTACT.phone.replace(/\s/g, '')}`, icon: <PhoneOutlinedIcon sx={{ fontSize: 30 }} />, color: '#F77F00' },
   ];
 
   return (
@@ -132,8 +131,8 @@ export default function ContactPage() {
           position: 'relative',
           bgcolor: 'primary.main',
           color: 'white',
-          pt: { xs: 10, md: 15 },
-          pb: { xs: 18, md: 22 },
+          pt: { xs: 10, md: 14 },
+          pb: { xs: 16, md: 20 },
           textAlign: 'center',
           overflow: 'hidden',
         }}
@@ -159,15 +158,15 @@ export default function ContactPage() {
               py: 0.75,
               mb: 3,
               borderRadius: '50px',
-              bgcolor: 'rgba(0, 180, 216, 0.1)',
+              bgcolor: 'rgba(0, 180, 216, 0.12)',
               border: '1px solid rgba(0, 180, 216, 0.35)',
-              color: 'secondary.main',
+              color: '#38BDF8',
               fontSize: '0.875rem',
               fontWeight: 600,
             }}
           >
             <WhatshotIcon fontSize="small" sx={{ color: 'warning.main' }} />
-            Contact Us
+            Contact Agnik Tech Solutions
           </Box>
 
           <Typography
@@ -189,18 +188,18 @@ export default function ContactPage() {
                 WebkitTextFillColor: 'transparent',
               }}
             >
-              Great Together
+              Useful Together
             </Box>
           </Typography>
 
-          <Typography sx={{ color: 'grey.300', maxWidth: 620, mx: 'auto', fontSize: '1.15rem', lineHeight: 1.75 }}>
-            Have a project in mind or want to connect with us? Get in touch and let&apos;s discuss how we can help.
+          <Typography sx={{ color: 'grey.300', maxWidth: 620, mx: 'auto', fontSize: '1.12rem', lineHeight: 1.75 }}>
+            Have a web project, technical question, or training inquiry? Reach out to Agnik Tech Solutions in Alappuzha, Kerala.
           </Typography>
         </Container>
       </Box>
 
       {/* FORM + SOCIAL ICONS */}
-      <Container maxWidth="lg" sx={{ mt: { xs: -10, md: -12 }, pb: { xs: 10, md: 14 }, position: 'relative', zIndex: 3 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: -10, md: -12 }, pb: { xs: 9, md: 12 }, position: 'relative', zIndex: 3 }}>
         <Grid container spacing={3}>
           {/* Form */}
           <Grid size={{ xs: 12, md: 7 }}>
@@ -212,19 +211,26 @@ export default function ContactPage() {
                 bgcolor: 'background.paper',
                 border: '1px solid',
                 borderColor: 'divider',
-                boxShadow: '0 28px 70px rgba(10, 25, 47, 0.16)',
+                boxShadow: '0 24px 60px rgba(10, 25, 47, 0.14)',
               }}
             >
-              <Typography variant="h5" sx={{ fontWeight: 800, color: 'primary.main', mb: 0.5 }}>
+              <Typography
+                variant="h5"
+                sx={{
+                  fontWeight: 800,
+                  color: (theme) => (theme.palette.mode === 'dark' ? '#F8FAFC' : 'primary.main'),
+                  mb: 0.5,
+                }}
+              >
                 Send Us a Message
               </Typography>
               <Typography sx={{ color: 'text.secondary', mb: 3.5 }}>
-                Fill in the form and your message will open in WhatsApp, ready to send to us.
+                Fill in the form and your message will open in WhatsApp, ready to send to Agnik Tech Solutions.
               </Typography>
 
               {status === 'opened' && (
                 <Alert severity="success" sx={{ mb: 3, borderRadius: '12px' }} onClose={() => setStatus('idle')}>
-                  WhatsApp should now be open with your message. Just press send to deliver it to us.
+                  WhatsApp should now be open with your message. Press send to deliver it to us.
                 </Alert>
               )}
 
@@ -291,7 +297,7 @@ export default function ContactPage() {
                       multiline
                       minRows={5}
                       name="message"
-                      label="Tell us about your project"
+                      label="Tell us about your project or inquiry"
                       value={form.message}
                       onChange={handleChange}
                       error={Boolean(errors.message)}
@@ -328,7 +334,7 @@ export default function ContactPage() {
             </Card>
           </Grid>
 
-          {/* Social Icons Grid */}
+          {/* Social Icons + Office Details */}
           <Grid size={{ xs: 12, md: 5 }}>
             <Card
               sx={{
@@ -337,71 +343,95 @@ export default function ContactPage() {
                 bgcolor: 'background.paper',
                 border: '1px solid',
                 borderColor: 'divider',
-                boxShadow: '0 28px 70px rgba(10, 25, 47, 0.16)',
+                boxShadow: '0 24px 60px rgba(10, 25, 47, 0.14)',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center',
+                justifyContent: 'space-between',
               }}
             >
-              <Typography variant="h6" sx={{ fontWeight: 800, color: 'primary.main', mb: 1, textAlign: 'center' }}>
-                Connect With Us
-              </Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4, textAlign: 'center' }}>
-                Reach out to us instantly through our social channels or direct communication links.
-              </Typography>
+              <Box>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    fontWeight: 800,
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#F8FAFC' : 'primary.main'),
+                    mb: 0.5,
+                    textAlign: 'center',
+                  }}
+                >
+                  Connect With Us
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3, textAlign: 'center' }}>
+                  Reach out directly through WhatsApp, phone, email, or our social channels.
+                </Typography>
 
-              <Grid container spacing={2.5}>
-                {socialIcons.map((s) => (
-                  <Grid size={{ xs: 6 }} key={s.title}>
-                    <MuiLink
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      underline="none"
-                      sx={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        p: 3,
-                        borderRadius: '20px',
-                        bgcolor: 'background.default',
-                        border: '1px solid',
-                        borderColor: 'divider',
-                        transition: 'all 0.3s ease',
-                        '&:hover': {
-                          transform: 'translateY(-4px)',
-                          borderColor: s.color,
-                          bgcolor: `${s.color}0D`,
-                          '& .icon-box': { bgcolor: s.color, color: 'white' },
-                        },
-                      }}
-                    >
-                      <Box
-                        className="icon-box"
+                <Grid container spacing={2}>
+                  {socialIcons.map((s) => (
+                    <Grid size={{ xs: 6 }} key={s.title}>
+                      <MuiLink
+                        href={s.href}
+                        target={s.href.startsWith('http') ? '_blank' : undefined}
+                        rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        underline="none"
                         sx={{
-                          width: 56,
-                          height: 56,
-                          borderRadius: '16px',
                           display: 'flex',
+                          flexDirection: 'column',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: s.color,
-                          bgcolor: `${s.color}1A`,
-                          mb: 1.5,
+                          p: 2.25,
+                          borderRadius: '18px',
+                          bgcolor: 'background.default',
+                          border: '1px solid',
+                          borderColor: 'divider',
                           transition: 'all 0.3s ease',
+                          '&:hover': {
+                            transform: 'translateY(-3px)',
+                            borderColor: s.color,
+                            bgcolor: `${s.color}0D`,
+                            '& .icon-box': { bgcolor: s.color, color: 'white' },
+                          },
                         }}
                       >
-                        {s.icon}
-                      </Box>
-                      <Typography sx={{ fontWeight: 700, color: 'text.primary', fontSize: '0.95rem', textAlign: 'center' }}>
-                        {s.title}
-                      </Typography>
-                    </MuiLink>
-                  </Grid>
-                ))}
-              </Grid>
+                        <Box
+                          className="icon-box"
+                          sx={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: '14px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: s.color,
+                            bgcolor: `${s.color}1A`,
+                            mb: 1,
+                            transition: 'all 0.3s ease',
+                          }}
+                        >
+                          {s.icon}
+                        </Box>
+                        <Typography sx={{ fontWeight: 700, color: 'text.primary', fontSize: '0.9rem', textAlign: 'center' }}>
+                          {s.title}
+                        </Typography>
+                      </MuiLink>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Box>
+
+              <Divider sx={{ my: 3 }} />
+
+              <Stack spacing={1.25}>
+                <Box sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start' }}>
+                  <LocationOnOutlinedIcon sx={{ color: 'warning.main', fontSize: 20, mt: '2px', flexShrink: 0 }} />
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
+                    {CONTACT.address}
+                  </Typography>
+                </Box>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  <strong>Email:</strong> {CONTACT.email} &nbsp;•&nbsp; <strong>Phone:</strong> {CONTACT.phone}
+                </Typography>
+              </Stack>
             </Card>
           </Grid>
         </Grid>

@@ -17,6 +17,7 @@ import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
 import AssignmentTurnedInOutlinedIcon from '@mui/icons-material/AssignmentTurnedInOutlined';
 import DashboardCustomizeOutlinedIcon from '@mui/icons-material/DashboardCustomizeOutlined';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(24px); }
@@ -31,71 +32,77 @@ const pulseGlow = keyframes`
 const solutions = [
   {
     title: 'Custom Business Software',
-    desc: 'Portals, internal tools and workflow systems built around how your team actually works.',
-    points: ['Role-based access & approvals', 'Workflow automation', 'Integrations with your existing tools'],
+    desc: 'Portals, internal tools, and workflow systems built around how your team actually operates.',
+    useCase: 'Example: Booking & operations portals for houseboats, clinics, and service teams.',
+    points: ['Role-based access & approvals', 'Workflow automation', 'Integrations with existing tools'],
     icon: <DashboardCustomizeOutlinedIcon />,
   },
   {
     title: 'Enterprise Analytics & Dashboards',
-    desc: 'Turn scattered data into live dashboards and reports that leaders can act on quickly.',
-    points: ['Interactive charts & KPIs', 'Data pipelines & aggregation', 'Exportable, scheduled reports'],
+    desc: 'Turn scattered operational data into clear dashboards and reports that teams can review quickly.',
+    useCase: 'Example: Live sales, inventory, and activity summaries for multi-branch teams.',
+    points: ['Interactive charts & KPIs', 'Data aggregation & filtering', 'Exportable reports'],
     icon: <QueryStatsOutlinedIcon />,
   },
   {
     title: 'E-commerce & Marketplaces',
-    desc: 'Fast, secure storefronts and multi-vendor platforms that convert visitors into customers.',
-    points: ['Catalogue, cart & checkout', 'Payment gateway integration', 'Admin & vendor dashboards'],
+    desc: 'Fast, structured storefronts and catalog platforms designed for smooth browsing and checkout.',
+    useCase: 'Example: Product catalogs, WhatsApp inquiry flows, and online order management.',
+    points: ['Catalogue, cart & checkout', 'Payment gateway integration', 'Admin & order dashboards'],
     icon: <StorefrontOutlinedIcon />,
   },
   {
     title: 'SaaS Product Development',
-    desc: 'From MVP to multi-tenant platform, we help you launch quickly and scale without a rewrite.',
-    points: ['Multi-tenant architecture', 'Subscription & billing flows', 'Scalable cloud infrastructure'],
+    desc: 'From early MVP to multi-tenant web applications, built for steady iteration and growth.',
+    useCase: 'Example: Subscription portals, member directories, and cloud-hosted web apps.',
+    points: ['Multi-tenant architecture', 'Subscription & billing flows', 'Scalable cloud setup'],
     icon: <RocketLaunchOutlinedIcon />,
   },
   {
     title: 'Legacy Modernization',
-    desc: 'Move ageing systems to a modern, maintainable stack without disrupting your operations.',
-    points: ['Gradual, low-risk migration', 'Performance & security uplift', 'Cleaner, documented code'],
+    desc: 'Move older web codebases or manual spreadsheets to modern React, Next.js, and structured databases.',
+    useCase: 'Example: Refactoring legacy pages into faster, mobile-friendly components.',
+    points: ['Gradual, low-risk migration', 'Performance & UI improvements', 'Cleaner, documented code'],
     icon: <AutorenewOutlinedIcon />,
   },
   {
     title: 'Security & Access Management',
-    desc: 'Protect users and data with hardened authentication, authorization and secure deployments.',
-    points: ['Secure auth & session handling', 'API protection & auditing', 'Safe CI/CD pipelines'],
+    desc: 'Protect user accounts and endpoints with structured authentication, authorization, and safe deployments.',
+    useCase: 'Example: Protected admin panels and validated API routes.',
+    points: ['Secure auth & session handling', 'API protection & validation', 'Safe CI/CD workflows'],
     icon: <AdminPanelSettingsOutlinedIcon />,
   },
 ];
 
 const industries = [
-  { title: 'EdTech', desc: 'Learning platforms, assessments and student portals.', icon: <SchoolOutlinedIcon /> },
-  { title: 'Fintech', desc: 'Secure payment, wallet and financial workflow applications.', icon: <AccountBalanceWalletOutlinedIcon /> },
-  { title: 'Gaming & Events', desc: 'Real-time, high-traffic experiences for players and audiences.', icon: <SportsEsportsOutlinedIcon /> },
-  { title: 'Enterprise', desc: 'Analytics, reporting and internal systems for large teams.', icon: <QueryStatsOutlinedIcon /> },
+  { title: 'EdTech & Learning', desc: 'Course portals, assessments, and training resources.', icon: <SchoolOutlinedIcon /> },
+  { title: 'Fintech & Billing', desc: 'Payment integrations, expense tracking, and billing flows.', icon: <AccountBalanceWalletOutlinedIcon /> },
+  { title: 'Tourism & Events', desc: 'Booking portals, event galleries, and interactive web apps.', icon: <SportsEsportsOutlinedIcon /> },
+  { title: 'Enterprise & Teams', desc: 'Dashboards, portals, and internal business tools.', icon: <QueryStatsOutlinedIcon /> },
 ];
 
 const models = [
   {
     title: 'Fixed-Scope Project',
-    desc: 'A clearly defined product with agreed scope, timeline and milestones.',
+    desc: 'A clearly defined build with agreed features, milestones, and delivery plan.',
     best: 'Best for well-defined builds',
     icon: <AssignmentTurnedInOutlinedIcon />,
   },
   {
-    title: 'Dedicated Team',
-    desc: 'Engineers who work as an extension of your team, with flexible capacity.',
+    title: 'Dedicated Engineering',
+    desc: 'Ongoing development support that adapts to evolving product requirements.',
     best: 'Best for evolving roadmaps',
     icon: <GroupsOutlinedIcon />,
   },
   {
     title: 'Product Partnership',
-    desc: 'We co-own the journey from idea and MVP to launch and long-term growth.',
+    desc: 'Collaborating from initial concept and MVP through launch and iteration.',
     best: 'Best for startups & new products',
     icon: <HandshakeOutlinedIcon />,
   },
 ];
 
-const stackFor = ['React', 'Next.js', 'Node.js', 'NestJS', 'PostgreSQL', 'MongoDB', 'Redis', 'AWS', 'Docker'];
+const stackFor = ['React', 'Next.js', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'TypeScript', 'Material-UI', 'Vercel'];
 
 function SectionHeading({
   eyebrow,
@@ -109,7 +116,7 @@ function SectionHeading({
   light?: boolean;
 }) {
   return (
-    <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 }, maxWidth: 720, mx: 'auto' }}>
+    <Box sx={{ textAlign: 'center', mb: { xs: 5, md: 7 }, maxWidth: 720, mx: 'auto' }}>
       <Typography
         variant="subtitle2"
         sx={{ color: light ? 'warning.light' : 'warning.main', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 3, mb: 1.5 }}
@@ -147,8 +154,8 @@ export default function SolutionsPage() {
           position: 'relative',
           bgcolor: 'primary.main',
           color: 'common.white',
-          pt: { xs: 10, md: 15 },
-          pb: { xs: 12, md: 16 },
+          pt: { xs: 10, md: 14 },
+          pb: { xs: 11, md: 15 },
           textAlign: 'center',
           overflow: 'hidden',
         }}
@@ -189,106 +196,108 @@ export default function SolutionsPage() {
           }}
         />
 
-        <Container maxWidth="md" sx={{ position: 'relative', zIndex: 2, animation: `${fadeUp} 0.8s ease both` }}>
-          <Box
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 1,
-              px: 2,
-              py: 0.75,
-              mb: 3,
-              borderRadius: '50px',
-              bgcolor: 'rgba(0, 180, 216, 0.15)',
-              border: '1px solid rgba(0, 180, 216, 0.4)',
-              color: 'secondary.light',
-              fontSize: '0.875rem',
-              fontWeight: 600,
-            }}
-          >
-            <WhatshotIcon fontSize="small" sx={{ color: 'warning.main' }} />
-            Our Solutions
-          </Box>
-
-          <Typography
-            component="h1"
-            sx={{
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-              lineHeight: 1.12,
-              mb: 2.5,
-              fontSize: { xs: '2.3rem', sm: '3rem', md: '3.6rem' },
-            }}
-          >
-            Solutions Engineered for{' '}
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, animation: `${fadeUp} 0.8s ease both` }}>
+          <Box sx={{ maxWidth: 760, mx: 'auto' }}>
             <Box
-              component="span"
               sx={{
-                background: 'linear-gradient(90deg, #00B4D8 0%, #48CAE4 45%, #F77F00 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              Real Business Goals
-            </Box>
-          </Typography>
-
-          <Typography sx={{ color: 'grey.200', maxWidth: 640, mx: 'auto', mb: 5, fontSize: '1.15rem', lineHeight: 1.75 }}>
-            Whatever you are building or fixing, we combine modern engineering with a security-first mindset to
-            deliver software that performs, scales and lasts.
-          </Typography>
-
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'center' }}>
-            <Button
-              variant="contained"
-              color="secondary"
-              size="large"
-              component={Link}
-              href="/contact"
-              endIcon={<ArrowForwardIcon />}
-              sx={{
-                px: 4,
-                py: 1.6,
-                fontWeight: 700,
-                borderRadius: '999px',
-                textTransform: 'none',
-                color: 'primary.contrastText',
-                boxShadow: '0 10px 30px rgba(0, 180, 216, 0.35)',
-                transition: 'all 0.3s ease',
-                '&:hover': { transform: 'translateY(-3px)' },
-              }}
-            >
-              Discuss Your Idea
-            </Button>
-            <Button
-              variant="outlined"
-              size="large"
-              component={Link}
-              href="/portfolio"
-              sx={{
-                px: 4,
-                py: 1.6,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 2,
+                py: 0.75,
+                mb: 3,
+                borderRadius: '50px',
+                bgcolor: 'rgba(0, 180, 216, 0.15)',
+                border: '1px solid rgba(0, 180, 216, 0.4)',
+                color: 'secondary.light',
+                fontSize: '0.875rem',
                 fontWeight: 600,
-                borderRadius: '999px',
-                textTransform: 'none',
-                color: 'common.white',
-                borderColor: 'rgba(255,255,255,0.4)',
-                '&:hover': { borderColor: 'warning.main', bgcolor: 'rgba(247,127,0,0.1)' },
               }}
             >
-              View Our Work
-            </Button>
-          </Stack>
+              <WhatshotIcon fontSize="small" sx={{ color: 'warning.main' }} />
+              Agnik Tech Solutions
+            </Box>
+
+            <Typography
+              component="h1"
+              sx={{
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                lineHeight: 1.12,
+                mb: 2.5,
+                fontSize: { xs: '2.3rem', sm: '3rem', md: '3.6rem' },
+              }}
+            >
+              Solutions Engineered for{' '}
+              <Box
+                component="span"
+                sx={{
+                  background: 'linear-gradient(90deg, #00B4D8 0%, #48CAE4 45%, #F77F00 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                Real Business Goals
+              </Box>
+            </Typography>
+
+            <Typography sx={{ color: 'grey.200', maxWidth: 640, mx: 'auto', mb: 4.5, fontSize: '1.12rem', lineHeight: 1.75 }}>
+              Agnik Tech Solutions pairs practical full-stack software engineering with hands-on technical guides to help teams build reliable web products.
+            </Typography>
+
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'center' }}>
+              <Button
+                variant="contained"
+                color="secondary"
+                size="large"
+                component={Link}
+                href="/contact"
+                endIcon={<ArrowForwardIcon />}
+                sx={{
+                  px: 4,
+                  py: 1.6,
+                  fontWeight: 700,
+                  borderRadius: '999px',
+                  textTransform: 'none',
+                  color: 'primary.main',
+                  boxShadow: '0 10px 30px rgba(0, 180, 216, 0.35)',
+                  transition: 'all 0.3s ease',
+                  '&:hover': { transform: 'translateY(-3px)' },
+                }}
+              >
+                Discuss Your Idea
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                component={Link}
+                href="/blog"
+                startIcon={<MenuBookOutlinedIcon />}
+                sx={{
+                  px: 3.5,
+                  py: 1.6,
+                  fontWeight: 600,
+                  borderRadius: '999px',
+                  textTransform: 'none',
+                  color: 'common.white',
+                  borderColor: 'rgba(255,255,255,0.4)',
+                  '&:hover': { borderColor: 'warning.main', bgcolor: 'rgba(247,127,0,0.1)' },
+                }}
+              >
+                Read Training Guides
+              </Button>
+            </Stack>
+          </Box>
         </Container>
       </Box>
 
       {/* SOLUTIONS GRID */}
-      <Box component="section" sx={{ py: { xs: 10, md: 14 } }}>
+      <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
         <Container maxWidth="lg">
           <SectionHeading
             eyebrow="What We Build"
             title="End-to-End Solutions for Every Stage"
-            subtitle="Pick the solution that fits, or combine several. Every project is tailored to your users and goals."
+            subtitle="Pick the approach that fits your workflow, or combine capabilities across frontend, backend, and cloud."
           />
 
           <Grid container spacing={3}>
@@ -319,22 +328,23 @@ export default function SolutionsPage() {
                       transformOrigin: 'left',
                       transition: 'transform 0.4s ease',
                     },
-                    '&:hover': { transform: 'translateY(-8px)', boxShadow: 6 },
+                    '&:hover': { transform: 'translateY(-6px)', boxShadow: 6 },
                     '&:hover::before': { transform: 'scaleX(1)' },
                   }}
                 >
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
                     <Box
                       sx={{
-                        width: 62,
-                        height: 62,
+                        width: 56,
+                        height: 56,
+                        flexShrink: 0,
                         borderRadius: '14px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         color: 'secondary.main',
                         bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(0, 180, 216, 0.2)' : 'rgba(0, 180, 216, 0.1)'),
-                        '& svg': { fontSize: 32 },
+                        '& svg': { fontSize: 30 },
                       }}
                     >
                       {s.icon}
@@ -344,14 +354,18 @@ export default function SolutionsPage() {
                     </Typography>
                   </Box>
 
-                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 2.5 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 1.5 }}>
                     {s.desc}
+                  </Typography>
+
+                  <Typography variant="caption" sx={{ color: 'warning.main', fontWeight: 600, display: 'block', mb: 2, lineHeight: 1.5 }}>
+                    {s.useCase}
                   </Typography>
 
                   <Stack spacing={1} sx={{ mb: 3 }}>
                     {s.points.map((p) => (
                       <Box key={p} sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
-                        <CheckCircleIcon sx={{ fontSize: 18, color: 'secondary.main', mt: '3px' }} />
+                        <CheckCircleIcon sx={{ fontSize: 18, color: 'secondary.main', mt: '3px', flexShrink: 0 }} />
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           {p}
                         </Typography>
@@ -363,7 +377,14 @@ export default function SolutionsPage() {
                     component={Link}
                     href="/contact"
                     endIcon={<ArrowForwardIcon />}
-                    sx={{ mt: 'auto', alignSelf: 'flex-start', p: 0, fontWeight: 700, textTransform: 'none', color: 'primary.main' }}
+                    sx={{
+                      mt: 'auto',
+                      alignSelf: 'flex-start',
+                      p: 0,
+                      fontWeight: 700,
+                      textTransform: 'none',
+                      color: (theme) => (theme.palette.mode === 'dark' ? 'secondary.light' : 'primary.main'),
+                    }}
                   >
                     Discuss this solution
                   </Button>
@@ -375,7 +396,7 @@ export default function SolutionsPage() {
       </Box>
 
       {/* INDUSTRIES */}
-      <Box component="section" sx={{ bgcolor: 'primary.main', color: 'common.white', py: { xs: 10, md: 14 }, position: 'relative', overflow: 'hidden' }}>
+      <Box component="section" sx={{ bgcolor: 'primary.main', color: 'common.white', py: { xs: 8, md: 12 }, position: 'relative', overflow: 'hidden' }}>
         <Box
           sx={{
             position: 'absolute',
@@ -391,8 +412,8 @@ export default function SolutionsPage() {
           <SectionHeading
             light
             eyebrow="Industries"
-            title="Built for the Domains We Know Best"
-            subtitle="Deep understanding of your industry means fewer surprises and faster delivery."
+            title="Built for Practical Domains"
+            subtitle="Tailored around real workflows across education, commerce, tourism, and business teams."
           />
           <Grid container spacing={3}>
             {industries.map((i) => (
@@ -405,15 +426,16 @@ export default function SolutionsPage() {
                     bgcolor: 'rgba(255,255,255,0.04)',
                     border: '1px solid rgba(255,255,255,0.1)',
                     transition: 'all 0.3s ease',
-                    '&:hover': { bgcolor: 'rgba(255,255,255,0.08)', borderColor: 'rgba(247,127,0,0.6)', transform: 'translateY(-6px)' },
+                    '&:hover': { bgcolor: 'rgba(255,255,255,0.08)', borderColor: 'rgba(247,127,0,0.6)', transform: 'translateY(-4px)' },
                   }}
                 >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                
-                  <Box sx={{ color: 'warning.main', mb: 2, '& svg': { fontSize: 40 } }}>{i.icon}</Box>
-                  <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1, color: 'common.white' }}>
-                    {i.title}
-                  </Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+                    <Box sx={{ color: 'warning.main', display: 'flex', alignItems: 'center', '& svg': { fontSize: 32 } }}>
+                      {i.icon}
+                    </Box>
+                    <Typography variant="h6" component="h3" sx={{ fontWeight: 700, color: 'common.white' }}>
+                      {i.title}
+                    </Typography>
                   </Box>
                   <Typography variant="body2" sx={{ color: 'grey.300', lineHeight: 1.7 }}>
                     {i.desc}
@@ -426,12 +448,12 @@ export default function SolutionsPage() {
       </Box>
 
       {/* ENGAGEMENT MODELS */}
-      <Box component="section" sx={{ py: { xs: 10, md: 14 } }}>
+      <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
         <Container maxWidth="lg">
           <SectionHeading
             eyebrow="Ways to Work Together"
             title="Flexible Engagement Models"
-            subtitle="Choose the setup that matches your budget, timeline and how involved you want to be."
+            subtitle="Choose the setup that matches your project scope, timeline, and collaboration style."
           />
           <Grid container spacing={3}>
             {models.map((m) => (
@@ -446,37 +468,39 @@ export default function SolutionsPage() {
                     borderColor: 'divider',
                     boxShadow: 2,
                     transition: 'all 0.35s ease',
-                    '&:hover': { transform: 'translateY(-8px)', borderColor: 'warning.main' },
+                    '&:hover': { transform: 'translateY(-6px)', borderColor: 'warning.main' },
                   }}
                 >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                
-                  <Box
-                    sx={{
-                      width: 58,
-                      height: 58,
-                      borderRadius: '16px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      mb: 2.5,
-                      color: 'warning.main',
-                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(247, 127, 0, 0.2)' : 'rgba(247, 127, 0, 0.1)'),
-                      '& svg': { fontSize: 30 },
-                    }}
-                  >
-                    {m.icon}
-                  </Box>
-                  
-                  <Typography variant="h6" component="h3" sx={{ fontWeight: 800, color: 'text.primary', mb: 1 }}>
-                    {m.title}
-                  </Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
+                    <Box
+                      sx={{
+                        width: 52,
+                        height: 52,
+                        flexShrink: 0,
+                        borderRadius: '14px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: 'warning.main',
+                        bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(247, 127, 0, 0.2)' : 'rgba(247, 127, 0, 0.1)'),
+                        '& svg': { fontSize: 28 },
+                      }}
+                    >
+                      {m.icon}
+                    </Box>
+                    <Typography variant="h6" component="h3" sx={{ fontWeight: 800, color: 'text.primary' }}>
+                      {m.title}
+                    </Typography>
                   </Box>
                   <Typography sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 2 }}>{m.desc}</Typography>
                   <Chip
                     label={m.best}
                     size="small"
-                    sx={{ fontWeight: 600, color: 'primary.main', bgcolor: 'rgba(0, 180, 216, 0.12)' }}
+                    sx={{
+                      fontWeight: 600,
+                      color: (theme) => (theme.palette.mode === 'dark' ? 'secondary.light' : 'primary.main'),
+                      bgcolor: 'rgba(0, 180, 216, 0.14)',
+                    }}
                   />
                 </Card>
               </Grid>
@@ -484,7 +508,7 @@ export default function SolutionsPage() {
           </Grid>
 
           {/* Tech stack strip */}
-          <Box sx={{ mt: 8, textAlign: 'center' }}>
+          <Box sx={{ mt: 7, textAlign: 'center' }}>
             <Typography variant="subtitle2" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', mb: 2 }}>
               Powered by modern technology
             </Typography>
@@ -508,7 +532,7 @@ export default function SolutionsPage() {
       </Box>
 
       {/* FINAL CTA */}
-      <Box component="section" sx={{ pb: { xs: 10, md: 14 } }}>
+      <Box component="section" sx={{ pb: { xs: 9, md: 12 } }}>
         <Container maxWidth="lg">
           <Box
             sx={{
@@ -517,7 +541,7 @@ export default function SolutionsPage() {
               textAlign: 'center',
               color: 'common.white',
               px: { xs: 3, md: 8 },
-              py: { xs: 7, md: 10 },
+              py: { xs: 6, md: 9 },
               borderRadius: '28px',
               background: 'linear-gradient(135deg, #0A192F 0%, #0F3057 55%, #00B4D8 130%)',
               boxShadow: 6,
@@ -538,12 +562,12 @@ export default function SolutionsPage() {
               <Typography
                 variant="h3"
                 component="h2"
-                sx={{ fontWeight: 800, mb: 2, letterSpacing: '-0.02em', fontSize: { xs: '1.9rem', md: '2.6rem' } }}
+                sx={{ fontWeight: 800, mb: 2, letterSpacing: '-0.02em', fontSize: { xs: '1.8rem', md: '2.5rem' } }}
               >
                 Not Sure Which Solution Fits?
               </Typography>
-              <Typography sx={{ color: 'grey.200', maxWidth: 560, mx: 'auto', mb: 4.5, fontSize: '1.1rem', lineHeight: 1.7 }}>
-                Tell us what you are trying to achieve. We will recommend the right approach, with no obligation.
+              <Typography sx={{ color: 'grey.200', maxWidth: 560, mx: 'auto', mb: 4, fontSize: '1.08rem', lineHeight: 1.7 }}>
+                Share what you are building with Agnik Tech Solutions and explore a clear, practical approach.
               </Typography>
               <Button
                 variant="contained"

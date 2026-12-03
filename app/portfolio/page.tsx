@@ -27,6 +27,7 @@ type Project = {
   title: string;
   category: string;
   desc: string;
+  buildNote: string;
   points: string[];
   tags: string[];
   icon: ReactNode;
@@ -38,27 +39,29 @@ const projects: Project[] = [
   {
     title: 'Alleppey Mermaid Houseboats',
     category: 'Travel & Booking',
-    desc: 'An immersive booking platform for luxury houseboats in Alappuzha, offering seamless backwater cruise reservations.',
+    desc: 'A live booking platform for Alappuzha backwater houseboat cruises, presenting itinerary options, accommodation details, and inquiry flows clearly.',
+    buildNote: 'Built with responsive layouts, clear package sections, and mobile-first inquiry access.',
     points: [
-      'Interactive houseboat cruise packages',
-      'Direct booking and inquiry system',
-      'Mobile-friendly and fast backwater experience',
+      'Structured cruise package & itinerary presentation',
+      'Direct booking and inquiry workflow for guests',
+      'Fast, mobile-friendly navigation for travellers',
     ],
     tags: ['Tourism', 'Booking', 'Next.js'],
     icon: <DirectionsBoatOutlinedIcon />,
     gradient: 'linear-gradient(135deg, #0A192F 0%, #0B4F6C 60%, #00B4D8 150%)',
-    liveUrl: 'https://houseboat-hazel.vercel.app/',
+    liveUrl: 'https://alleppeymermaidhouseboats.com/',
   },
   {
     title: 'Daffodils Inn',
     category: 'Hospitality',
-    desc: 'A charming homestay website designed to showcase rooms, amenities, and local experiences for travellers.',
+    desc: 'A hospitality and homestay website highlighting room features, amenities, local surroundings, and direct guest contact details.',
+    buildNote: 'Focused on clear room information, location guidance, and readable mobile layout.',
     points: [
-      'Clean room gallery and accommodation details',
-      'Easy visitor contact and location guide',
-      'Warm, welcoming, mobile-first design',
+      'Room showcase and stay amenity highlights',
+      'Visitor contact and local area information',
+      'Responsive layout across phones and desktops',
     ],
-    tags: ['Hospitality', 'Homestay', 'Business Site'],
+    tags: ['Hospitality', 'Homestay', 'Web App'],
     icon: <HomeOutlinedIcon />,
     gradient: 'linear-gradient(135deg, #0A192F 0%, #7A1F4B 60%, #F472B6 160%)',
     liveUrl: 'https://daffodils-inn.onrender.com/',
@@ -66,11 +69,12 @@ const projects: Project[] = [
   {
     title: 'Elegant Events',
     category: 'Event Management',
-    desc: 'A professional event management platform highlighting wedding planning, corporate gatherings, and celebration setups.',
+    desc: 'An event planning and management web application presenting celebration packages, event galleries, and consultation request options.',
+    buildNote: 'Structured around service categories, visual presentation, and inquiry handling.',
     points: [
-      'Service portfolio and gallery showcase',
-      'Event booking and consultation requests',
-      'Sleek, modern UI with smooth animations',
+      'Event categories and service overview',
+      'Consultation and event inquiry flow',
+      'Clean component structure and transitions',
     ],
     tags: ['Events', 'Management', 'Web App'],
     icon: <EventAvailableOutlinedIcon />,
@@ -80,13 +84,14 @@ const projects: Project[] = [
   {
     title: 'Personal Portfolio',
     category: 'Portfolio',
-    desc: 'A professional developer portfolio showcasing full-stack expertise, technical skills, and production-ready projects.',
+    desc: 'A full-stack developer portfolio documenting engineering background, technical stack, and deployed web projects.',
+    buildNote: 'Organized for clear project walkthroughs, skills overview, and direct contact.',
     points: [
-      'Detailed professional background & skills',
-      'Lightning-fast performance and clean UI',
-      'Direct contact and project links',
+      'Technical background, stack, and project highlights',
+      'Clean UI structure and fast page loading',
+      'Direct links to live builds and contact options',
     ],
-    tags: ['Portfolio', 'Developer', 'Personal Brand'],
+    tags: ['Portfolio', 'Developer', 'Full-Stack'],
     icon: <PersonOutlinedIcon />,
     gradient: 'linear-gradient(135deg, #0A192F 0%, #0F3057 55%, #F77F00 170%)',
     liveUrl: 'https://portfolio.akhilrameshk.vercel.app/',
@@ -124,7 +129,6 @@ export default function PortfolioPage() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
-      
       {/* --- PAGE HERO --- */}
       <Box
         component="section"
@@ -132,8 +136,8 @@ export default function PortfolioPage() {
           position: 'relative',
           bgcolor: 'primary.main',
           color: 'common.white',
-          pt: { xs: 10, md: 15 },
-          pb: { xs: 12, md: 16 },
+          pt: { xs: 10, md: 14 },
+          pb: { xs: 11, md: 15 },
           textAlign: 'center',
           overflow: 'hidden',
         }}
@@ -186,13 +190,13 @@ export default function PortfolioPage() {
               borderRadius: '50px',
               bgcolor: 'rgba(0, 180, 216, 0.15)',
               border: '1px solid rgba(0, 180, 216, 0.4)',
-              color: 'secondary.light',
+              color: '#38BDF8',
               fontSize: '0.875rem',
               fontWeight: 600,
             }}
           >
             <WhatshotIcon fontSize="small" sx={{ color: 'warning.main' }} />
-            Our Work
+            Agnik Tech Solutions Portfolio
           </Box>
 
           <Typography
@@ -205,7 +209,7 @@ export default function PortfolioPage() {
               fontSize: { xs: '2.3rem', sm: '3rem', md: '3.6rem' },
             }}
           >
-            Products We Have{' '}
+            Web Builds We Have{' '}
             <Box
               component="span"
               sx={{
@@ -218,18 +222,18 @@ export default function PortfolioPage() {
             </Box>
           </Typography>
 
-          <Typography sx={{ color: 'grey.200', maxWidth: 640, mx: 'auto', fontSize: '1.15rem', lineHeight: 1.75 }}>
-            Explore our live web applications, houseboat bookings, homestays, and event platforms engineered for performance and real business results.
+          <Typography sx={{ color: 'grey.200', maxWidth: 640, mx: 'auto', fontSize: '1.12rem', lineHeight: 1.75 }}>
+            Explore live web applications across tourism, hospitality, events, and developer portfolios built by Agnik Tech Solutions.
           </Typography>
         </Container>
       </Box>
 
       {/* --- PROJECTS SECTION --- */}
-      <Container maxWidth="lg" sx={{ py: { xs: 10, md: 14 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
         <SectionHeading
-          eyebrow="Featured Projects"
-          title="Real Products, Real Purpose"
-          subtitle="Click to view live deployments of our recent client and professional builds."
+          eyebrow="Featured Builds"
+          title="Live Web Applications &amp; Case Overviews"
+          subtitle="Filter by category or open any live deployment to inspect how each project is structured."
         />
 
         {/* Filter chips */}
@@ -247,16 +251,15 @@ export default function PortfolioPage() {
                   py: 2.25,
                   fontWeight: 700,
                   fontSize: '0.9rem',
-                  color: selected
-                    ? 'primary.contrastText'
-                    : (theme) => (theme.palette.mode === 'dark' ? 'common.white' : 'text.primary'),
-                  bgcolor: selected
-                    ? 'primary.main'
-                    : (theme) => (theme.palette.mode === 'dark' ? 'rgba(0, 180, 216, 0.2)' : 'rgba(0, 180, 216, 0.12)'),
+                  color: selected ? '#0A192F' : '#F8FAFC',
+                  bgcolor: selected ? '#38BDF8' : 'rgba(56, 189, 248, 0.18)',
                   border: '1px solid',
-                  borderColor: selected ? 'primary.main' : 'rgba(0, 180, 216, 0.35)',
+                  borderColor: selected ? '#38BDF8' : 'rgba(125, 211, 252, 0.45)',
+                  '& .MuiChip-label': {
+                    color: selected ? '#0A192F' : '#F8FAFC',
+                  },
                   '&:hover': {
-                    bgcolor: selected ? 'primary.main' : 'rgba(0, 180, 216, 0.25)',
+                    bgcolor: selected ? '#38BDF8' : 'rgba(56, 189, 248, 0.28)',
                   },
                 }}
               />
@@ -278,15 +281,15 @@ export default function PortfolioPage() {
                   borderColor: 'divider',
                   overflow: 'hidden',
                   transition: 'all 0.35s ease',
-                  '&:hover': { transform: 'translateY(-8px)', boxShadow: 6 },
-                  '&:hover .proj-icon': { transform: 'scale(1.1) rotate(-4deg)' },
+                  '&:hover': { transform: 'translateY(-6px)', boxShadow: 6 },
+                  '&:hover .proj-icon': { transform: 'scale(1.08) rotate(-3deg)' },
                 }}
               >
                 {/* Cover */}
                 <Box
                   sx={{
                     position: 'relative',
-                    height: 190,
+                    height: 185,
                     background: p.gradient,
                     display: 'flex',
                     alignItems: 'center',
@@ -303,18 +306,19 @@ export default function PortfolioPage() {
                       top: 14,
                       left: 14,
                       fontWeight: 700,
-                      color: 'common.white',
-                      bgcolor: 'rgba(255,255,255,0.16)',
+                      color: '#FFFFFF',
+                      bgcolor: 'rgba(10, 25, 47, 0.65)',
                       backdropFilter: 'blur(6px)',
                       border: '1px solid rgba(255,255,255,0.25)',
+                      '& .MuiChip-label': { color: '#FFFFFF' },
                     }}
                   />
                   <Box
                     className="proj-icon"
                     sx={{
                       position: 'relative',
-                      width: 88,
-                      height: 88,
+                      width: 86,
+                      height: 86,
                       borderRadius: '24px',
                       display: 'flex',
                       alignItems: 'center',
@@ -323,7 +327,7 @@ export default function PortfolioPage() {
                       border: '1px solid rgba(255,255,255,0.25)',
                       backdropFilter: 'blur(8px)',
                       transition: 'transform 0.4s ease',
-                      '& svg': { fontSize: 46 },
+                      '& svg': { fontSize: 44 },
                     }}
                   >
                     {p.icon}
@@ -335,14 +339,17 @@ export default function PortfolioPage() {
                   <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 1 }}>
                     {p.title}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 2.5 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 1.5 }}>
                     {p.desc}
+                  </Typography>
+                  <Typography variant="caption" sx={{ color: '#F77F00', fontWeight: 700, display: 'block', mb: 2, lineHeight: 1.5 }}>
+                    {p.buildNote}
                   </Typography>
 
                   <Stack spacing={1} sx={{ mb: 2.5 }}>
                     {p.points.map((pt) => (
                       <Box key={pt} sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
-                        <CheckCircleIcon sx={{ fontSize: 18, color: 'secondary.main', mt: '3px' }} />
+                        <CheckCircleIcon sx={{ fontSize: 18, color: '#38BDF8', mt: '3px', flexShrink: 0 }} />
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           {pt}
                         </Typography>
@@ -357,11 +364,13 @@ export default function PortfolioPage() {
                         label={t}
                         size="small"
                         sx={{
-                          fontWeight: 600,
-                          color: 'text.primary',
-                          bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(0, 180, 216, 0.15)' : 'rgba(0, 180, 216, 0.08)'),
-                          border: '1px solid',
-                          borderColor: 'divider',
+                          fontWeight: 700,
+                          color: '#7DD3FC',
+                          bgcolor: 'rgba(56, 189, 248, 0.2)',
+                          border: '1px solid rgba(125, 211, 252, 0.45)',
+                          '& .MuiChip-label': {
+                            color: '#7DD3FC',
+                          },
                         }}
                       />
                     ))}
@@ -373,7 +382,19 @@ export default function PortfolioPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       endIcon={<OpenInNewIcon />}
-                      sx={{ mt: 'auto', alignSelf: 'flex-start', p: 0, fontWeight: 700, textTransform: 'none', color: 'primary.main' }}
+                      sx={{
+                        mt: 'auto',
+                        alignSelf: 'flex-start',
+                        p: 0,
+                        fontWeight: 700,
+                        fontSize: '0.95rem',
+                        textTransform: 'none',
+                        color: '#38BDF8',
+                        '&:hover': {
+                          color: '#7DD3FC',
+                          bgcolor: 'transparent',
+                        },
+                      }}
                     >
                       View live site
                     </Button>
@@ -398,28 +419,43 @@ export default function PortfolioPage() {
                 borderRadius: '22px',
                 bgcolor: 'transparent',
                 border: '2px dashed',
-                borderColor: 'secondary.main',
+                borderColor: '#38BDF8',
                 boxShadow: 'none',
                 transition: 'all 0.35s ease',
-                '&:hover': { transform: 'translateY(-8px)', borderColor: 'warning.main', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(0,180,216,0.06)' : 'rgba(0,180,216,0.03)') },
+                '&:hover': {
+                  transform: 'translateY(-6px)',
+                  borderColor: '#F77F00',
+                  bgcolor: 'rgba(56, 189, 248, 0.06)',
+                },
               }}
             >
-              <AddCircleOutlinedIcon sx={{ fontSize: 56, color: 'warning.main', mb: 2 }} />
+              <AddCircleOutlinedIcon sx={{ fontSize: 54, color: '#F77F00', mb: 2 }} />
               <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 1 }}>
-                Your Project Next?
+                Planning a New Build?
               </Typography>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 3, maxWidth: 260 }}>
-                Have an idea for a website or app? Let us turn it into your next success story.
+              <Typography sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 3, maxWidth: 270 }}>
+                Share your project requirements with Agnik Tech Solutions to discuss scope and timelines.
               </Typography>
               <Button
                 component={Link}
                 href="/contact"
                 variant="contained"
-                color="secondary"
                 endIcon={<ArrowForwardIcon />}
-                sx={{ px: 3.5, py: 1.2, fontWeight: 700, borderRadius: '999px', textTransform: 'none', color: 'primary.contrastText', boxShadow: 'none' }}
+                sx={{
+                  px: 3.5,
+                  py: 1.2,
+                  fontWeight: 700,
+                  borderRadius: '999px',
+                  textTransform: 'none',
+                  bgcolor: '#38BDF8',
+                  color: '#0A192F',
+                  boxShadow: 'none',
+                  '&:hover': {
+                    bgcolor: '#7DD3FC',
+                  },
+                }}
               >
-                Start a Project
+                Start a Conversation
               </Button>
             </Card>
           </Grid>
@@ -427,7 +463,7 @@ export default function PortfolioPage() {
       </Container>
 
       {/* --- FINAL CTA --- */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 10, md: 14 } }}>
+      <Container maxWidth="lg" sx={{ pb: { xs: 9, md: 12 } }}>
         <Box
           sx={{
             position: 'relative',
@@ -435,7 +471,7 @@ export default function PortfolioPage() {
             textAlign: 'center',
             color: 'common.white',
             px: { xs: 3, md: 8 },
-            py: { xs: 7, md: 10 },
+            py: { xs: 6, md: 9 },
             borderRadius: '28px',
             background: 'linear-gradient(135deg, #0A192F 0%, #0F3057 55%, #00B4D8 130%)',
             boxShadow: 6,
@@ -456,12 +492,12 @@ export default function PortfolioPage() {
             <Typography
               variant="h3"
               component="h2"
-              sx={{ fontWeight: 800, mb: 2, letterSpacing: '-0.02em', fontSize: { xs: '1.9rem', md: '2.6rem' } }}
+              sx={{ fontWeight: 800, mb: 2, letterSpacing: '-0.02em', fontSize: { xs: '1.8rem', md: '2.5rem' } }}
             >
-              Like What You See?
+              Want to Build Something Similar?
             </Typography>
-            <Typography sx={{ color: 'grey.200', maxWidth: 560, mx: 'auto', mb: 4.5, fontSize: '1.1rem', lineHeight: 1.7 }}>
-              Tell us about your idea and we will help you build something just as great, or even better.
+            <Typography sx={{ color: 'grey.200', maxWidth: 560, mx: 'auto', mb: 4, fontSize: '1.08rem', lineHeight: 1.7 }}>
+              Reach out to Agnik Tech Solutions to talk through your web application or business website idea.
             </Typography>
             <Button
               variant="contained"

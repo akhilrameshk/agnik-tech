@@ -20,6 +20,7 @@ import DirectionsBoatIcon from '@mui/icons-material/DirectionsBoat';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 
 /* ---------- Animations ---------- */
 const pulseGlow = keyframes`
@@ -50,14 +51,14 @@ const PILLARS = [
     title: 'Secure & Scale',
     desc: 'Production-ready cloud deployment on Vercel & AWS with enterprise security, SSL encryption, and top Google SEO indexing.',
     icon: <ShieldOutlinedIcon sx={{ fontSize: 32 }} />,
-    color: '#00B4D8',
+    color: '#38BDF8',
   },
 ];
 
 const SERVICES = [
   {
     title: 'Custom Web Applications',
-    desc: 'High-speed Next.js & React websites with server-side rendering, 99+ Core Web Vitals, and strong search visibility.',
+    desc: 'High-speed Next.js & React websites with server-side rendering, strong Core Web Vitals, and clean search visibility.',
     icon: <WebIcon />,
   },
   {
@@ -67,22 +68,22 @@ const SERVICES = [
   },
   {
     title: 'Booking Portals & Admin Panels',
-    desc: 'Secure reservation engines for houseboats, resorts, and clinics with automated WhatsApp notifications and Razorpay integration.',
+    desc: 'Reservation engines for houseboats, resorts, and clinics with WhatsApp notifications and payment gateway integration.',
     icon: <HubOutlinedIcon />,
   },
   {
     title: 'Local SEO & Google Ranking',
-    desc: 'Google Business Profile optimization, Search Console setup, and localized SEO to rank your business on top in Kerala.',
+    desc: 'Google Business Profile setup, Search Console indexing, and structured SEO to help local businesses get discovered.',
     icon: <InsightsOutlinedIcon />,
   },
   {
     title: 'Cloud Deployment & Vercel CDN',
-    desc: 'Automated deployment pipelines, custom GoDaddy DNS mapping, and fast SSL setups for 99.9% global uptime.',
+    desc: 'Automated deployment pipelines, custom domain DNS mapping, and SSL setups for reliable global uptime.',
     icon: <CloudQueueIcon />,
   },
   {
     title: 'Speed & Performance Tuning',
-    desc: 'Next-gen image optimization, edge caching, and clean code refactoring that guarantee sub-second mobile load times.',
+    desc: 'Image optimization, edge caching, and clean code refactoring that deliver fast, responsive mobile experiences.',
     icon: <SpeedIcon />,
   },
 ];
@@ -95,33 +96,33 @@ const INDUSTRIES = [
   },
   {
     title: 'Shops & Commercial',
-    desc: 'E-commerce storefronts, supermarket billing web apps, and inventory systems for retail businesses.',
+    desc: 'E-commerce storefronts, billing web apps, and inventory systems for retail businesses.',
     icon: <StorefrontIcon sx={{ fontSize: 28, color: '#F77F00' }} />,
   },
   {
     title: 'Clinics & Institutions',
-    desc: 'Appointment booking websites, school/alumni portals, and secure member management dashboards.',
+    desc: 'Appointment booking websites, school/alumni portals, and member management dashboards.',
     icon: <LocalHospitalIcon sx={{ fontSize: 28, color: '#00B4D8' }} />,
   },
   {
     title: 'Startups & Agencies',
-    desc: 'Rapid MVP development, SaaS architectures, and high-converting landing pages built to scale globally.',
+    desc: 'MVP development, web architectures, and high-converting landing pages built to grow.',
     icon: <RocketLaunchIcon sx={{ fontSize: 28, color: '#F77F00' }} />,
   },
 ];
 
 const STEPS = [
-  { no: '01', title: 'Consult & Scope', desc: 'We analyze your business goals and define a transparent, budget-friendly project roadmap.' },
-  { no: '02', title: 'Architecture & UI', desc: 'Clean, mobile-responsive Material-UI design and structured database planning tailored to your brand.' },
+  { no: '01', title: 'Consult & Scope', desc: 'We review your business goals and define a clear, practical project roadmap.' },
+  { no: '02', title: 'Architecture & UI', desc: 'Clean, mobile-responsive Material-UI design and structured data planning tailored to your brand.' },
   { no: '03', title: 'Build & Test', desc: 'Type-safe full-stack engineering with real-time progress previews and cross-device testing.' },
-  { no: '04', title: 'Deploy & Index', desc: 'Instant global CDN launch, domain setup, and Google Search Console indexing for immediate reach.' },
+  { no: '04', title: 'Deploy & Index', desc: 'Global CDN launch, domain setup, and Google Search Console indexing for steady visibility.' },
 ];
 
 const REASONS = [
   '10+ years of Senior Full-Stack Engineering experience directly on your codebase',
-  'Transparent, modular pricing packages starting from ₹3,999+ with zero hidden fees',
-  'Lightning-fast mobile load speeds and localized Kerala & global SEO structure',
-  '100% ownership of your source code, domain, and cloud accounts with 1-year support',
+  'Clear, modular project scope and pricing tailored to your business needs',
+  'Fast mobile load speeds and clean technical SEO architecture',
+  'Full ownership of your source code, domain, and cloud accounts with post-launch support',
 ];
 
 /* ---------- Reusable Components ---------- */
@@ -310,7 +311,6 @@ function StepCard({ no, title, desc }: { no: string; title: string; desc: string
 export default function Home() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflowX: 'hidden' }}>
-      
       {/* --- HERO SECTION --- */}
       <Box
         component="section"
@@ -323,7 +323,6 @@ export default function Home() {
           overflow: 'hidden',
         }}
       >
-        {/* Subtle Grid Overlay */}
         <Box
           sx={{
             position: 'absolute',
@@ -335,7 +334,6 @@ export default function Home() {
             WebkitMaskImage: 'radial-gradient(ellipse at center, black 35%, transparent 78%)',
           }}
         />
-        {/* Ambient Glows */}
         <Box
           sx={{
             position: 'absolute',
@@ -368,7 +366,7 @@ export default function Home() {
                 <Stack direction="row" spacing={1} sx={{ justifyContent: { xs: 'center', md: 'flex-start' }, mb: 2.5 }}>
                   <Chip
                     icon={<WhatshotIcon style={{ color: '#F77F00' }} />}
-                    label="Top Web & Software Agency in Alappuzha, Kerala"
+                    label="Full-Stack Web & Software Studio in Alappuzha, Kerala"
                     sx={{
                       bgcolor: 'rgba(0, 180, 216, 0.12)',
                       border: '1px solid rgba(0, 180, 216, 0.35)',
@@ -393,7 +391,7 @@ export default function Home() {
                     fontSize: { xs: '2.1rem', sm: '2.9rem', md: '3.6rem' },
                   }}
                 >
-                  High-Performing Websites &amp; Software That{' '}
+                  Practical Web Apps, Software &amp; Guides That{' '}
                   <Box
                     component="span"
                     sx={{
@@ -402,7 +400,7 @@ export default function Home() {
                       WebkitTextFillColor: 'transparent',
                     }}
                   >
-                    Grow Your Business
+                    Scale Your Work
                   </Box>
                 </Typography>
 
@@ -416,7 +414,7 @@ export default function Home() {
                     fontSize: { xs: '0.8rem', sm: '0.9rem', md: '0.95rem' },
                   }}
                 >
-                  Lightning Fast • Mobile Friendly • Google Search Ready
+                  Modern Engineering • Mobile Ready • Developer Guides
                 </Typography>
 
                 <Typography
@@ -429,7 +427,7 @@ export default function Home() {
                     lineHeight: 1.75,
                   }}
                 >
-                  <strong>Agnik Tech Solutions</strong> builds fast, modern web applications, commercial billing software, and booking portals for hotels, houseboats, shops, and startups in Kerala and worldwide.
+                  <strong>Agnik Tech Solutions</strong> builds web applications, business software, and booking portals while sharing hands-on full-stack development tutorials and technical guides.
                 </Typography>
 
                 <Stack
@@ -460,16 +458,14 @@ export default function Home() {
                       '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 14px 36px rgba(0, 180, 216, 0.5)' },
                     }}
                   >
-                    Get a Free Quote
+                    Start a Conversation
                   </Button>
                   <Button
-                    variant="contained"
+                    variant="outlined"
                     size="large"
-                    component="a"
-                    href="https://wa.me/919633134324?text=Hi%20Agnik%20Tech%20Solutions,%20I%20would%20like%20to%20discuss%20a%20website%20or%20software%20project."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    startIcon={<WhatsAppIcon />}
+                    component={Link}
+                    href="/blog"
+                    startIcon={<MenuBookOutlinedIcon />}
                     sx={{
                       px: 3.5,
                       py: 1.6,
@@ -477,20 +473,18 @@ export default function Home() {
                       fontSize: '1rem',
                       borderRadius: '999px',
                       textTransform: 'none',
-                      bgcolor: '#25D366',
                       color: 'white',
-                      boxShadow: '0 10px 25px rgba(37, 211, 102, 0.3)',
+                      borderColor: 'rgba(255,255,255,0.45)',
                       transition: 'all 0.3s ease',
-                      '&:hover': { bgcolor: '#1DA851', transform: 'translateY(-3px)' },
+                      '&:hover': { borderColor: '#00B4D8', bgcolor: 'rgba(0, 180, 216, 0.14)', transform: 'translateY(-3px)' },
                     }}
                   >
-                    WhatsApp Us
+                    Read Training Blog
                   </Button>
                 </Stack>
               </Box>
             </Grid>
 
-            {/* Right Visual Showcase (Visible on Desktop) */}
             <Grid size={{ xs: 12, md: 5 }} sx={{ display: { xs: 'none', md: 'block' } }}>
               <HeroShowcase />
             </Grid>
@@ -510,11 +504,11 @@ export default function Home() {
       </Container>
 
       {/* --- SERVICES SECTION --- */}
-      <Container maxWidth="lg" sx={{ py: { xs: 9, md: 13 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 11 } }}>
         <SectionHeader
-          eyebrow="Our Web & Software Services"
-          title="Full-Stack Digital Solutions for Business Growth"
-          subtitle="From affordable starter business websites to custom enterprise billing apps and tourism booking portals."
+          eyebrow="Engineering & Digital Capabilities"
+          title="Full-Stack Web & Software Solutions"
+          subtitle="Practical web applications, commercial tools, and cloud workflows built for real-world use."
         />
         <Grid container spacing={{ xs: 2.5, md: 3 }}>
           {SERVICES.map((s) => (
@@ -532,25 +526,88 @@ export default function Home() {
               fontWeight: 700,
               textTransform: 'none',
               fontSize: '1.05rem',
-              color: 'primary.main',
+              color: 'secondary.main',
               px: 3,
               py: 1,
               borderRadius: '999px',
-              '&:hover': { bgcolor: 'rgba(0, 180, 216, 0.08)' },
+              '&:hover': { bgcolor: 'rgba(0, 180, 216, 0.1)' },
             }}
           >
-            Explore all services &amp; starter packages
+            View all services &amp; technical details
           </Button>
         </Box>
       </Container>
 
-      {/* --- INDUSTRIES WE SERVE (Boosts Local & Sector SEO) --- */}
-      <Box sx={{ bgcolor: 'background.paper', py: { xs: 8, md: 11 }, borderTop: '1px solid', borderBottom: '1px solid', borderColor: 'divider' }}>
+      {/* --- TRAINING BLOG & LEARNING HUB --- */}
+      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
+        <Box
+          sx={{
+            p: { xs: 3, md: 5 },
+            borderRadius: '24px',
+            bgcolor: 'background.paper',
+            border: '1px solid',
+            borderColor: 'divider',
+            boxShadow: '0 14px 36px rgba(10, 25, 47, 0.06)',
+          }}
+        >
+          <Grid container spacing={4} sx={{ alignItems: 'center' }}>
+            <Grid size={{ xs: 12, md: 8 }}>
+              <Typography
+                variant="subtitle2"
+                sx={{ color: 'warning.main', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 2.5, mb: 1 }}
+              >
+                Full-Stack Development Training Series
+              </Typography>
+              <Typography
+                variant="h4"
+                component="h2"
+                sx={{ fontWeight: 800, mb: 1.5, fontSize: { xs: '1.5rem', md: '2rem' }, color: 'text.primary' }}
+              >
+                Step-by-Step Guides on React, TypeScript, Routing &amp; APIs
+              </Typography>
+              <Typography sx={{ color: 'text.secondary', lineHeight: 1.75, fontSize: '1rem' }}>
+                Explore practical session notes covering React state, <code>useEffect</code> and <code>AbortController</code>, client-side routing, controlled forms, and full-stack integration with real code examples and hands-on tasks.
+              </Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 4 }} sx={{ textAlign: { xs: 'left', md: 'right' } }}>
+              <Button
+                variant="contained"
+                color="secondary"
+                size="large"
+                component={Link}
+                href="/blog"
+                endIcon={<ArrowForwardIcon />}
+                sx={{
+                  px: 3.5,
+                  py: 1.5,
+                  fontWeight: 700,
+                  borderRadius: '999px',
+                  textTransform: 'none',
+                  color: 'primary.main',
+                }}
+              >
+                Browse All Sessions
+              </Button>
+            </Grid>
+          </Grid>
+        </Box>
+      </Container>
+
+      {/* --- INDUSTRIES WE SERVE --- */}
+      <Box
+        sx={{
+          bgcolor: 'background.paper',
+          py: { xs: 8, md: 10 },
+          borderTop: '1px solid',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
         <Container maxWidth="lg">
           <SectionHeader
-            eyebrow="Industries We Empower"
-            title="Tailored Software for Every Sector in Kerala"
-            subtitle="Specialized web platforms designed around the exact workflow of your business."
+            eyebrow="Domains & Workflows"
+            title="Tailored Web Platforms Across Key Sectors"
+            subtitle="Designed around real operational needs for tourism, retail, clinics, and growing teams."
           />
           <Grid container spacing={{ xs: 2.5, md: 3 }}>
             {INDUSTRIES.map((ind) => (
@@ -599,7 +656,7 @@ export default function Home() {
       </Box>
 
       {/* --- PROCESS SECTION --- */}
-      <Box sx={{ bgcolor: 'primary.main', color: 'white', py: { xs: 9, md: 13 }, position: 'relative', overflow: 'hidden' }}>
+      <Box sx={{ bgcolor: 'primary.main', color: 'white', py: { xs: 8, md: 11 }, position: 'relative', overflow: 'hidden' }}>
         <Box
           sx={{
             position: 'absolute',
@@ -615,8 +672,8 @@ export default function Home() {
           <SectionHeader
             light
             eyebrow="How We Work"
-            title="A Streamlined 4-Step Development Process"
-            subtitle="Transparent communication, predictable timelines, and clean execution from idea to live launch."
+            title="A Clear 4-Step Engineering Workflow"
+            subtitle="Structured planning, clean code, thorough testing, and reliable deployment."
           />
           <Grid container spacing={{ xs: 2.5, md: 3 }}>
             {STEPS.map((step) => (
@@ -629,7 +686,7 @@ export default function Home() {
       </Box>
 
       {/* --- ABOUT / TECH EXPERTISE SECTION --- */}
-      <Box sx={{ bgcolor: 'background.paper', py: { xs: 8, md: 12 }, borderBottom: '1px solid', borderColor: 'divider' }}>
+      <Box sx={{ bgcolor: 'background.paper', py: { xs: 8, md: 11 }, borderBottom: '1px solid', borderColor: 'divider' }}>
         <Container maxWidth="lg">
           <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -637,20 +694,20 @@ export default function Home() {
                 variant="subtitle2"
                 sx={{ color: 'warning.main', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 2.5, mb: 1.5 }}
               >
-                Full-Stack Expertise in Alappuzha &amp; Worldwide
+                Full-Stack Engineering in Alappuzha &amp; Beyond
               </Typography>
               <Typography
                 variant="h3"
                 component="h2"
                 sx={{ fontWeight: 800, mb: 2.5, letterSpacing: '-0.02em', fontSize: { xs: '1.75rem', md: '2.3rem' }, lineHeight: 1.25 }}
               >
-                Engineering Modern Digital Experiences for Local &amp; Global Brands
+                Building Maintainable Software &amp; Developer Resources
               </Typography>
               <Typography sx={{ color: 'text.secondary', lineHeight: 1.8, mb: 2, fontSize: '1rem' }}>
-                Based in Alappuzha, Kerala, <strong>Agnik Tech Solutions</strong> specializes in building fast, secure, and SEO-friendly websites and software applications for commercial businesses, tourism operators, clinics, and international clients.
+                Based in Alappuzha, Kerala, <strong>Agnik Tech Solutions</strong> focuses on building responsive web applications, booking systems, and business portals while documenting practical full-stack engineering patterns.
               </Typography>
               <Typography sx={{ color: 'text.secondary', lineHeight: 1.8, fontSize: '1rem' }}>
-                Whether you need a custom houseboat booking system, a retail billing &amp; inventory portal, or a high-ranking corporate website, our senior engineering team guarantees clean code, responsive Material-UI design, and blazing Vercel CDN speed.
+                From houseboat reservation workflows to retail billing interfaces and structured React/TypeScript tutorials, every build emphasizes clean architecture, maintainability, and fast performance.
               </Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -665,7 +722,7 @@ export default function Home() {
                 }}
               >
                 <Typography variant="h5" sx={{ fontWeight: 700, mb: 2.5, color: 'secondary.main', fontSize: { xs: '1.25rem', md: '1.5rem' } }}>
-                  Our Modern Technology Stack
+                  Core Technology Stack
                 </Typography>
                 <Box
                   component="ul"
@@ -683,13 +740,13 @@ export default function Home() {
                     <strong>Frontend Architecture:</strong> Next.js App Router, React, TypeScript, Material-UI (MUI)
                   </li>
                   <li>
-                    <strong>Backend &amp; Database:</strong> Node.js, Express, MongoDB, Secure REST &amp; Server APIs
+                    <strong>Backend &amp; Database:</strong> Node.js, Express, MongoDB, REST &amp; Server APIs
                   </li>
                   <li>
-                    <strong>Payments &amp; Messaging:</strong> Razorpay Payment Gateway, WhatsApp Business API Integration
+                    <strong>Payments &amp; Messaging:</strong> Razorpay Payment Gateway, WhatsApp Integration
                   </li>
                   <li>
-                    <strong>SEO &amp; Cloud Hosting:</strong> Google Search Console, Schema JSON-LD, Vercel CDN &amp; Custom DNS
+                    <strong>SEO &amp; Cloud Hosting:</strong> Google Search Console, Schema JSON-LD, Vercel CDN &amp; DNS
                   </li>
                 </Box>
               </Box>
@@ -699,10 +756,10 @@ export default function Home() {
       </Box>
 
       {/* --- WHY CHOOSE US SECTION --- */}
-      <Container maxWidth="lg" sx={{ py: { xs: 9, md: 13 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 11 } }}>
         <SectionHeader
-          eyebrow="Why Choose Agnik Tech Solutions"
-          title="Direct Senior Engineering Without Agency Markup"
+          eyebrow="Why Agnik Tech Solutions"
+          title="Direct Engineering Ownership &amp; Clarity"
         />
         <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ maxWidth: 940, mx: 'auto' }}>
           {REASONS.map((r) => (
@@ -731,7 +788,7 @@ export default function Home() {
       </Container>
 
       {/* --- FINAL CTA SECTION --- */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 9, md: 13 } }}>
+      <Container maxWidth="lg" sx={{ pb: { xs: 9, md: 12 } }}>
         <Box
           sx={{
             position: 'relative',
@@ -767,7 +824,7 @@ export default function Home() {
                 fontSize: { xs: '1.75rem', sm: '2.2rem', md: '2.6rem' },
               }}
             >
-              Ready to Launch Your Website or Software?
+              Planning a Web App or Exploring Our Guides?
             </Typography>
             <Typography
               sx={{
@@ -779,7 +836,7 @@ export default function Home() {
                 lineHeight: 1.7,
               }}
             >
-              Contact Agnik Tech Solutions in Alappuzha today for a free consultation, live demo, or instant quote for your business.
+              Reach out to Agnik Tech Solutions in Alappuzha for project discussions or explore our full-stack training resources.
             </Typography>
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
@@ -807,13 +864,13 @@ export default function Home() {
                   '&:hover': { bgcolor: '#d96c00', transform: 'translateY(-3px)' },
                 }}
               >
-                Request Free Quote
+                Contact Us
               </Button>
               <Button
                 variant="outlined"
                 size="large"
                 component="a"
-                href="https://wa.me/919633134324?text=Hi%20Agnik%20Tech%20Solutions,%20I%20need%20a%20quote%20for%20my%20business."
+                href="https://wa.me/919633134324?text=Hi%20Agnik%20Tech%20Solutions,%20I%20would%20like%20to%20connect."
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<WhatsAppIcon />}
@@ -836,7 +893,6 @@ export default function Home() {
           </Box>
         </Box>
       </Container>
-
     </Box>
   );
 }
