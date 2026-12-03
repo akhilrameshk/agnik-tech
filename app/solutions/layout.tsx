@@ -5,7 +5,7 @@ import { pageMetadata } from '../seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Business Website Solutions',
   description:
-    'Custom websites and software for shops, hotels, clinics, schools and startups. See how Agnik Tech Solutions can bring your business online.',
+    'Custom websites and software for shops, hotels, clinics, schools, and startups. See how Agnik Tech can bring your business online.',
   path: '/solutions',
 });
 
