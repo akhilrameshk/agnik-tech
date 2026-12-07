@@ -74,9 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <CssBaseline />
           <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <Header />
-            <Box component="main" sx={{ flexGrow: 1 }}>
-              {children}
-            </Box>
+            <Box sx={{ flexGrow: 1 }}>{children}</Box>
             <Footer />
           </Box>
 

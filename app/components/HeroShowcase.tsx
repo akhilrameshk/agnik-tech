@@ -31,7 +31,7 @@ type Screen = {
   title: string;
   sub: string;
   cta: string;
-  decor: 'sun' | 'bloom' | 'glasses' | 'avatar';
+  decor: 'sun' | 'bloom' | 'glasses' | 'store';
   tiles: [string, string][];
 };
 
@@ -44,7 +44,11 @@ const screens: Screen[] = [
     sub: 'Rooms & houseboats in Alappuzha',
     cta: 'Book now',
     decor: 'sun',
-    tiles: [['#0B7A9E', '#48CAE4'], ['#F77F00', '#FFB347'], ['#0F3057', '#3B6EA5']],
+    tiles: [
+      ['#0B7A9E', '#48CAE4'],
+      ['#F77F00', '#FFB347'],
+      ['#0F3057', '#3B6EA5'],
+    ],
   },
   {
     name: 'Daffodils-Inn',
@@ -54,7 +58,11 @@ const screens: Screen[] = [
     sub: 'New arrivals every week',
     cta: 'Shop now',
     decor: 'bloom',
-    tiles: [['#07a84f', '#05843c'], ['#C4B5FD', '#DDD6FE'], ['#FDBA74', '#FED7AA']],
+    tiles: [
+      ['#07a84f', '#05843c'],
+      ['#C4B5FD', '#DDD6FE'],
+      ['#FDBA74', '#FED7AA'],
+    ],
   },
   {
     name: 'Optical Shop',
@@ -64,17 +72,25 @@ const screens: Screen[] = [
     sub: 'Frames, lenses & eye care',
     cta: 'View frames',
     decor: 'glasses',
-    tiles: [['#6366F1', '#A5B4FC'], ['#0EA5E9', '#7DD3FC'], ['#0F3057', '#3B6EA5']],
+    tiles: [
+      ['#6366F1', '#A5B4FC'],
+      ['#0EA5E9', '#7DD3FC'],
+      ['#0F3057', '#3B6EA5'],
+    ],
   },
   {
-    name: 'Personal Portfolio',
+    name: 'Business Store',
     hero: 'linear-gradient(135deg, #0A192F 0%, #0F3057 55%, #1B5E8C 130%)',
     accent: '#F77F00',
-    title: 'Hi, I Build Great Things',
-    sub: 'Developer & designer portfolio',
-    cta: 'See my work',
-    decor: 'avatar',
-    tiles: [['#F77F00', '#FFB347'], ['#00B4D8', '#48CAE4'], ['#818CF8', '#C7D2FE']],
+    title: 'Grow With SEO & Web',
+    sub: 'Custom websites for shops & firms',
+    cta: 'Get started',
+    decor: 'store',
+    tiles: [
+      ['#F77F00', '#FFB347'],
+      ['#00B4D8', '#48CAE4'],
+      ['#818CF8', '#C7D2FE'],
+    ],
   },
 ];
 
@@ -83,8 +99,29 @@ function Decor({ kind, small = false }: { kind: Screen['decor']; small?: boolean
   if (kind === 'sun')
     return (
       <>
-        <Box sx={{ position: 'absolute', right: 16 * k, top: 12 * k, width: 54 * k, height: 54 * k, borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #FFB347, #F77F00)', opacity: 0.95 }} />
-        <Box sx={{ position: 'absolute', right: 0, bottom: 0, width: '55%', height: 20 * k, background: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 14px, transparent 14px 28px)', opacity: 0.6 }} />
+        <Box
+          sx={{
+            position: 'absolute',
+            right: 16 * k,
+            top: 12 * k,
+            width: 54 * k,
+            height: 54 * k,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 35% 35%, #FFB347, #F77F00)',
+            opacity: 0.95,
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            right: 0,
+            bottom: 0,
+            width: '55%',
+            height: 20 * k,
+            background: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 14px, transparent 14px 28px)',
+            opacity: 0.6,
+          }}
+        />
       </>
     );
   if (kind === 'bloom')
@@ -104,7 +141,19 @@ function Decor({ kind, small = false }: { kind: Screen['decor']; small?: boolean
       </Box>
     );
   return (
-    <Box sx={{ position: 'absolute', right: 20 * k, top: 14 * k, width: 50 * k, height: 50 * k, borderRadius: '50%', background: 'linear-gradient(135deg, #F77F00, #00B4D8)', overflow: 'hidden', border: `${3 * k}px solid rgba(255,255,255,0.8)` }}>
+    <Box
+      sx={{
+        position: 'absolute',
+        right: 20 * k,
+        top: 14 * k,
+        width: 50 * k,
+        height: 50 * k,
+        borderRadius: '50%',
+        background: 'linear-gradient(135deg, #F77F00, #00B4D8)',
+        overflow: 'hidden',
+        border: `${3 * k}px solid rgba(255,255,255,0.8)`,
+      }}
+    >
       <Box sx={{ position: 'absolute', top: 8 * k, left: '50%', ml: `${-8 * k}px`, width: 16 * k, height: 16 * k, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.9)' }} />
       <Box sx={{ position: 'absolute', bottom: 0, left: '50%', ml: `${-15 * k}px`, width: 30 * k, height: 19 * k, borderRadius: '15px 15px 0 0', bgcolor: 'rgba(255,255,255,0.9)' }} />
     </Box>
@@ -128,7 +177,19 @@ function BigScreen({ s }: { s: Screen }) {
         <Decor kind={s.decor} />
         <Typography sx={{ position: 'relative', fontWeight: 800, fontSize: 15, lineHeight: 1.2, mb: 0.3, maxWidth: '70%' }}>{s.title}</Typography>
         <Typography sx={{ position: 'relative', fontSize: 9.5, opacity: 0.9, mb: 1 }}>{s.sub}</Typography>
-        <Box sx={{ position: 'relative', display: 'inline-flex', alignItems: 'center', px: 1.4, height: 20, borderRadius: 99, bgcolor: '#F77F00', fontSize: 9, fontWeight: 700 }}>
+        <Box
+          sx={{
+            position: 'relative',
+            display: 'inline-flex',
+            alignItems: 'center',
+            px: 1.4,
+            height: 20,
+            borderRadius: 99,
+            bgcolor: '#F77F00',
+            fontSize: 9,
+            fontWeight: 700,
+          }}
+        >
           {s.cta}
         </Box>
       </Box>
@@ -183,7 +244,6 @@ export default function HeroShowcase() {
   const device = { position: 'absolute' as const, bgcolor: '#0C1A30', boxShadow: shadow };
 
   return (
-    // Everything is laid out on a 540 x 430 stage and scaled to fit the column
     <Box
       sx={{
         position: 'relative',
@@ -204,10 +264,32 @@ export default function HeroShowcase() {
         }}
       >
         {/* glow + ground shadow */}
-        <Box sx={{ position: 'absolute', left: -30, top: 10, width: 600, height: 410, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,180,216,0.28), rgba(247,127,0,0.12) 55%, transparent 72%)', filter: 'blur(12px)' }} />
-        <Box sx={{ position: 'absolute', left: 40, top: 404, width: 460, height: 22, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(0,0,0,0.5), transparent 70%)', filter: 'blur(6px)' }} />
+        <Box
+          sx={{
+            position: 'absolute',
+            left: -30,
+            top: 10,
+            width: 600,
+            height: 410,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(0,180,216,0.28), rgba(247,127,0,0.12) 55%, transparent 72%)',
+            filter: 'blur(12px)',
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            left: 40,
+            top: 404,
+            width: 460,
+            height: 22,
+            borderRadius: '50%',
+            background: 'radial-gradient(ellipse, rgba(0,0,0,0.5), transparent 70%)',
+            filter: 'blur(6px)',
+          }}
+        />
 
-        {/* circuit lines behind the devices (like the poster) */}
+        {/* circuit lines behind the devices */}
         <Box
           component="svg"
           width={540}
@@ -260,8 +342,24 @@ export default function HeroShowcase() {
             {screens.map((s, n) => (
               <Box
                 key={s.name}
+                role="button"
+                tabIndex={0}
+                aria-label={`Show ${s.name} preview`}
                 onClick={() => setIdx(n)}
-                sx={{ width: n === idx ? 14 : 6, height: 6, borderRadius: 99, cursor: 'pointer', bgcolor: n === idx ? '#F77F00' : 'rgba(255,255,255,0.4)', transition: 'all 0.35s ease' }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setIdx(n);
+                  }
+                }}
+                sx={{
+                  width: n === idx ? 14 : 6,
+                  height: 6,
+                  borderRadius: 99,
+                  cursor: 'pointer',
+                  bgcolor: n === idx ? '#F77F00' : 'rgba(255,255,255,0.4)',
+                  transition: 'all 0.35s ease',
+                }}
               />
             ))}
           </Box>
@@ -303,7 +401,20 @@ export default function HeroShowcase() {
               <Typography sx={{ fontSize: 5.5, letterSpacing: 1.6, color: '#B08A3C', fontWeight: 700 }}>SAVE THE DATE</Typography>
               <Typography sx={{ fontFamily: script, fontSize: 19, lineHeight: 1.05, color: '#7A2E4D' }}>Anu &amp; Arjun</Typography>
               <Typography sx={{ fontSize: 5.5, color: '#6B5B4B' }}>are getting married</Typography>
-              <Box sx={{ display: 'inline-block', mt: '4px', px: '7px', py: '1.5px', borderRadius: 99, bgcolor: '#7A2E4D', color: 'white', fontSize: 6, fontWeight: 700, letterSpacing: 0.8 }}>
+              <Box
+                sx={{
+                  display: 'inline-block',
+                  mt: '4px',
+                  px: '7px',
+                  py: '1.5px',
+                  borderRadius: 99,
+                  bgcolor: '#7A2E4D',
+                  color: 'white',
+                  fontSize: 6,
+                  fontWeight: 700,
+                  letterSpacing: 0.8,
+                }}
+              >
                 12 DEC 2026
               </Box>
             </Box>
@@ -327,7 +438,7 @@ export default function HeroShowcase() {
           </Box>
         </Box>
 
-        {/* ---------- price badge with spinning dashed ring ---------- */}
+        {/* ---------- badge with spinning dashed ring ---------- */}
         <Box sx={{ position: 'absolute', top: -8, left: -14, width: 92, height: 92, zIndex: 6 }}>
           <Box sx={{ position: 'absolute', inset: -7, borderRadius: '50%', border: '2px dashed rgba(255,159,46,0.9)', animation: `${spin} 14s linear infinite` }} />
           <Box
@@ -340,13 +451,15 @@ export default function HeroShowcase() {
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
+              px: 1,
               color: 'white',
               textAlign: 'center',
               animation: `${pulse} 2.4s ease-in-out infinite`,
             }}
           >
-          <Typography sx={{ fontSize: 8.5, fontWeight: 700, letterSpacing: 1.6, lineHeight: 1 }}>Get Online</Typography>
-          <Typography sx={{ fontSize: 17, fontWeight: 800, lineHeight: 1.15 }}>Your Website now</Typography>  </Box>
+            <Typography sx={{ fontSize: 8, fontWeight: 700, letterSpacing: 1.2, lineHeight: 1.1 }}>GET ONLINE</Typography>
+            <Typography sx={{ fontSize: 12.5, fontWeight: 800, lineHeight: 1.15, mt: 0.3 }}>Web + SEO</Typography>
+          </Box>
         </Box>
 
         {/* ---------- floating chips ---------- */}
