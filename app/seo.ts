@@ -8,12 +8,12 @@ import { CONTACT, COMPANY } from './siteConfig';
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || `https://${COMPANY.website}`
 ).replace(/\/$/, '');
-export const SITE_NAME = 'Agnik Tech';
+export const SITE_NAME = 'Agnik Tech Solutions';
 export const TAGLINE = 'Innovate. Create. Secure.';
 
 export const HOME_TITLE = `${SITE_NAME} | Website Development & SEO for Shops, Businesses & Companies`;
 export const DEFAULT_DESCRIPTION =
-  'Agnik Tech (അഗ്നി ടെക്) builds fast, mobile-friendly websites, online stores, booking portals, and SEO-ready web solutions for shops, companies, and businesses in Alappuzha, Kerala, India, and worldwide.';
+  'Agnik Tech Solutions (അഗ്നി ടെക് സൊല്യൂഷൻസ്) builds fast, mobile-friendly websites, online stores, booking portals, and SEO-ready web solutions for shops, companies, and businesses in Alappuzha, Kerala, India, and worldwide.';
 
 export const OG_IMAGE = {
   url: `${SITE_URL}/og-image.png`,
@@ -24,6 +24,11 @@ export const OG_IMAGE = {
 
 const RAW_KEYWORDS: string[] = [
   // --- 1. Brand & Core Website + SEO Identity ---
+  'Agnik Tech Solutions',
+  'Agnik Tech Solutions Alappuzha',
+  'Agnik Tech Solutions Kerala',
+  'Agnik Tech Solutions India',
+  'Agnik Tech Solutions Alleppey',
   'Agnik Tech',
   'Agnik Tech Alappuzha',
   'Agnik Tech Kerala',
@@ -59,6 +64,7 @@ const RAW_KEYWORDS: string[] = [
   'Technical SEO Services',
   'Local SEO Services Alappuzha',
   'Google Ranking Optimization',
+  'അഗ്നി ടെക് സൊല്യൂഷൻസ്',
   'അഗ്നി ടെക്',
   'അഗ്നി ടെക് ആലപ്പുഴ',
   'വെബ്സൈറ്റ് നിർമ്മാണം ആലപ്പുഴ',
@@ -323,9 +329,10 @@ export const organizationJsonLd = {
       name: SITE_NAME,
       alternateName: [
         'Agnik',
-        'Agnik Tech Solutions',
-        'Agnik Tech Alappuzha',
-        'Agnik Tech Kerala',
+        'Agnik Tech',
+        'Agnik Tech Solutions Alappuzha',
+        'Agnik Tech Solutions Kerala',
+        'അഗ്നി ടെക് സൊല്യൂഷൻസ്',
         'അഗ്നി ടെക്',
       ],
       url: SITE_URL,

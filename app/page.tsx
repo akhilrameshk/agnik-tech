@@ -426,7 +426,7 @@ export default function Home() {
                     lineHeight: 1.75,
                   }}
                 >
-                  <strong>Agnik Tech</strong> designs and develops high-performing, SEO-ready websites for shops, showrooms, startups, and companies—serving local businesses in Alappuzha &amp; Kerala as well as clients across India and worldwide.
+                  <strong>Agnik Tech Solutions</strong> designs and develops high-performing, SEO-ready websites for shops, showrooms, startups, and companies—serving local businesses in Alappuzha &amp; Kerala as well as clients across India and worldwide.
                 </Typography>
 
                 <Stack
@@ -780,7 +780,7 @@ export default function Home() {
                 lineHeight: 1.7,
               }}
             >
-              Connect with Agnik Tech today—whether you are in Alappuzha, anywhere in Kerala or India, or abroad—and get a clear plan for your website and SEO.
+              Connect with Agnik Tech Solutions today—whether you are in Alappuzha, anywhere in Kerala or India, or abroad—and get a clear plan for your website and SEO.
             </Typography>
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
